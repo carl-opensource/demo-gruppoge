@@ -104,7 +104,7 @@ h2{font-size:clamp(34px,4.6vw,64px)}
 .tabs button{padding:10px 16px;border-radius:99px;font-size:14.5px;font-weight:560;border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
 .tabs button:hover{border-color:var(--ink)}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(720px,82vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 24px;margin:0 -24px;scrollbar-width:none}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(600px,84vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 24px;margin:0 -24px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .promo{scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(13,27,34,.45);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
 .promo:hover{transform:translateY(-4px)}
@@ -180,7 +180,7 @@ h2{font-size:clamp(34px,4.6vw,64px)}
 .mview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .5s,transform .8s cubic-bezier(.2,.7,.1,1)}
 .mview img.out{opacity:0;transform:translateX(-8%) scale(.96)}
 .mview img.pre{opacity:0;transform:translateX(8%) scale(.96)}
-.mview .big{position:absolute;left:24px;top:14px;font-size:clamp(60px,9vw,140px);font-weight:760;letter-spacing:-.05em;line-height:.9;color:rgba(13,27,34,.06);font-variation-settings:"opsz" 96,"wdth" 75;white-space:nowrap;pointer-events:none}
+.mview .big{position:absolute;left:28px;top:20px;font-size:clamp(60px,9vw,140px);font-weight:760;letter-spacing:-.05em;line-height:.9;color:rgba(13,27,34,.06);font-variation-settings:"opsz" 96,"wdth" 75;white-space:nowrap;pointer-events:none}
 .minfo h3{font-size:clamp(34px,3.6vw,50px)}
 .minfo .pr{display:flex;gap:28px;margin:18px 0 22px}
 .minfo .pr div{display:flex;flex-direction:column}
@@ -208,7 +208,7 @@ h2{font-size:clamp(34px,4.6vw,64px)}
 .sv li{font-size:13px;font-weight:560;padding:6px 11px;border-radius:99px;background:var(--mist)}
 .sv.ph{padding:0;overflow:hidden;position:relative;grid-row:span 2;color:#fff}
 .sv.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sv.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,18,24,.86),rgba(9,18,24,.1) 60%)}
+.sv.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,18,24,.94) 30%,rgba(9,18,24,.15) 75%)}
 .sv.ph div{position:relative;z-index:1;margin-top:auto;padding:26px;display:flex;flex-direction:column;gap:10px}
 .sv.ph p{color:rgba(255,255,255,.8)}
 .sv.ph li{background:rgba(255,255,255,.14)}
@@ -333,10 +333,10 @@ footer b{color:#fff;display:block;margin-bottom:8px}
  <div class="wrap">
   <div class="head"><div><h2 class="rv">Un gruppo ligure, dal 1968.</h2><p class="lead rv">Nato a Genova, oggi segue chi guida su due e quattro ruote: showroom, officine, usato Autolet, veicoli commerciali e lo shop BMW Motorrad.</p></div></div>
   <div class="bento">
-   <figure class="bx b1 rv"><img src="img/fb1.webp" alt="La sede Gruppo GE di Genova vista dall'alto" loading="lazy"><figcaption>Genova, Val Bisagno</figcaption></figure>
+   <figure class="bx b1 rv"><img src="img/fb1.webp" alt="La sede Gruppo GE in Val Bisagno" loading="lazy"><figcaption>Genova, Val Bisagno</figcaption></figure>
    <figure class="bx b2 rv"><img src="img/img1.webp" alt="Gamma BMW Motorrad in esposizione" loading="lazy"><figcaption>BMW Motorrad</figcaption></figure>
-   <figure class="bx b3 rv"><img src="img/wa2.webp" alt="Ingresso della sede Gruppo GE" loading="lazy"><figcaption>La sede GE</figcaption></figure>
-   <figure class="bx b4 rv"><img src="img/wa1.webp" alt="Showroom Omoda e Jaecoo" loading="lazy"><figcaption>Omoda e Jaecoo</figcaption></figure>
+   <figure class="bx b3 rv"><img src="img/wa2.webp" alt="Showroom Omoda e Jaecoo" loading="lazy"><figcaption>Omoda e Jaecoo</figcaption></figure>
+   <figure class="bx b4 rv"><img src="img/wa1.webp" alt="La sede Gruppo GE" loading="lazy"><figcaption>La sede GE</figcaption></figure>
    <div class="nums">
     <div class="num rv"><b>1968</b><span>l'anno di nascita, a Genova</span></div>
     <div class="num o rv"><b>13</b><span>marchi in vendita, 15 in assistenza</span></div>
@@ -349,7 +349,7 @@ footer b{color:#fff;display:block;margin-bottom:8px}
 
 <section class="sec sedi" id="sedi">
  <div class="wrap">
-  <div class="head"><div><h2 class="rv">Quattro città, un solo numero di riferimento.</h2><p class="lead rv">Da Arma di Taggia a Chiavari: ogni sede con i suoi marchi, il telefono e le indicazioni.</p></div></div>
+  <div class="head"><div><h2 class="rv">Quattro città sulla costa.</h2><p class="lead rv">Da Arma di Taggia a Chiavari: ogni sede con i suoi marchi, il telefono e le indicazioni.</p></div></div>
   <div class="grid" id="sgrid"></div>
   <div class="mxw rv">
    <div class="mxtop"><div><h3>Chi vende cosa, dove.</h3><p class="lead" style="font-size:15px;margin-top:6px">Scegli un marchio: restano accese solo le sedi che lo trattano.</p></div><div class="dd" id="ddMx" data-label="Marchio"></div></div>
