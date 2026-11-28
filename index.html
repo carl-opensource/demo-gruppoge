@@ -2,622 +2,632 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Gruppo GE · la Riviera (demo)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex,nofollow">
+<title>Gruppo GE · Auto e moto in Liguria (demo)</title>
 <meta name="description" content="Demo di restyling non ufficiale per Gruppo GE, realizzata da CarlHost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --sea:#0A1826; --sea2:#0F2233; --ardesia:#1D252D; --salt:#EDF0EE; --salt2:#DFE5E2;
-  --beam:#FFE6B5; --amber:#D98A3D; --mist:#8EA2B2; --ink:#16202A; --line:rgba(22,32,42,.14);
-}
+:root{--ink:#0D1B22;--sea:#12313D;--mist:#E7ECEE;--paper:#F6F8F8;--ochre:#E6A445;--ochre2:#F3C783;--line:rgba(13,27,34,.12);--muted:#5B6B72;--r:22px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;background:var(--sea);color:var(--salt);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--beam);outline-offset:3px;border-radius:4px}
-.x{font-variation-settings:"wdth" 125;letter-spacing:-.035em;line-height:.92}
-.demo{position:fixed;inset:0 0 auto 0;z-index:60;background:#05101b;color:#cdd7df;font-size:12.5px;text-align:center;padding:7px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
-.demo b{color:var(--beam);font-weight:600}
-.demo a{color:var(--beam)}
-nav.top{position:fixed;top:31px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,48px);pointer-events:none}
-nav.top>*{pointer-events:auto;background:rgba(10,24,38,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px}
-nav.top .logo{padding:10px 18px}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-.logo b{font-variation-settings:"wdth" 125;font-weight:800;font-size:22px;letter-spacing:-.04em}
-.logo span{font-size:12px;color:var(--mist)}
-.nav-r{display:flex;gap:6px;align-items:center}
-.nav-r a{font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;color:#dfe6ea}
-.nav-r a:hover{background:rgba(255,255,255,.07)}
-.nav-r a.wa{background:var(--beam);color:#1b1408;font-weight:600}
-.nav-r a.wa:hover{background:#fff1d3}
-@media(max-width:820px){.nav-r a:not(.wa){display:none}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.demo{position:relative;z-index:60;background:#08131A;color:#aebbc1;font-size:12.5px;text-align:center;padding:7px 16px}
+.demo a{color:#fff;text-decoration:underline}
+h1,h2,h3{font-weight:640;letter-spacing:-.025em;line-height:1.02;font-variation-settings:"opsz" 96}
+h2{font-size:clamp(34px,4.6vw,64px)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:60ch}
 
-/* stage */
-.stage{position:relative;height:620vh}
-.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+/* nav */
+.nav{position:fixed;left:0;right:0;top:31px;z-index:50;transition:background .35s,box-shadow .35s,top .2s}
+.nav.solid{background:rgba(13,27,34,.82);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav-in{height:72px;display:flex;align-items:center;gap:28px;width:min(1320px,100% - 48px);margin-inline:auto;color:#fff}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo i{width:38px;height:38px;border-radius:10px;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:800;letter-spacing:-.04em}
+.logo small{display:block;font-size:11.5px;font-weight:500;opacity:.66;letter-spacing:0;margin-top:2px}
+.nav ul{display:flex;gap:4px;list-style:none;margin-left:auto}
+.nav ul a{padding:9px 14px;border-radius:99px;font-size:15px;font-weight:500;opacity:.86;transition:background .2s,opacity .2s}
+.nav ul a:hover{background:rgba(255,255,255,.1);opacity:1}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;background:var(--ochre);color:#1d1407;font-weight:650;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s;box-shadow:0 10px 30px -12px rgba(230,164,69,.7)}
+.cta:hover{transform:translateY(-2px);background:var(--ochre2)}
+.cta svg{width:18px;height:18px}
+.ghost{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.32);color:#fff;font-weight:560;font-size:15px;transition:background .25s,border-color .25s}
+.ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1)}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;border-radius:2px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;background:#1b2430}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fallback{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 70%,#163049,transparent),var(--sea);display:none}
-.no-gl .fallback{display:block}
-.vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,24,38,.55),transparent 22%,transparent 55%,rgba(10,24,38,.9))}
-.labels{position:absolute;inset:0;pointer-events:none}
-.lab{position:absolute;transform:translate(-50%,-100%);font-size:12px;color:var(--beam);white-space:nowrap;padding-bottom:10px;transition:opacity .4s}
-.lab b{display:block;font-variation-settings:"wdth" 112;font-weight:650;font-size:14px;color:#fff}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,14,19,.62),rgba(6,14,19,.18) 46%,rgba(6,14,19,0) 70%),linear-gradient(0deg,rgba(6,14,19,.55),rgba(6,14,19,0) 34%)}
+.labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+.lab{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .5s}
+.lab b{font-size:13px;font-weight:600;padding:6px 11px;border-radius:99px;background:rgba(9,18,24,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.lab i{width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0))}
+.lab.on b{background:var(--ochre);color:#1d1407;border-color:var(--ochre)}
+.hero-in{position:relative;z-index:3;min-height:100vh;width:min(1320px,100% - 48px);margin-inline:auto;display:grid;grid-template-columns:1fr 392px;align-items:end;gap:48px;padding:150px 0 56px}
+.hero h1{font-size:clamp(46px,6.4vw,100px);font-weight:620;letter-spacing:-.035em;line-height:.96;max-width:12ch;font-variation-settings:"opsz" 96,"wdth" 92}
+.hero p.sub{margin-top:22px;font-size:clamp(17px,1.35vw,19.5px);color:rgba(255,255,255,.86);max-width:46ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.panel{background:rgba(10,20,27,.5);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.panel .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#26333c}
+.panel .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.panel .ph img.swap{opacity:0;transform:scale(1.04)}
+.panel .ph span{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(9,18,24,.6);backdrop-filter:blur(6px)}
+.panel .meta{padding:14px 6px 4px}
+.panel .meta h3{font-size:26px;font-weight:640}
+.panel .meta p{font-size:14.5px;color:rgba(255,255,255,.74);margin-top:4px}
+.panel .meta a.tel{display:inline-flex;margin-top:10px;font-weight:600;color:var(--ochre2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12.5px;font-weight:560;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)}
+.chips span.a{opacity:.6;border-style:dashed}
 
-.hero-copy{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:clamp(28px,7vh,72px);max-width:1040px;will-change:opacity,transform}
-.hero-copy h1{font-weight:760;font-size:clamp(44px,7.4vw,118px)}
-.hero-copy h1 .l{display:block;overflow:hidden}
-.hero-copy h1 .l span{display:block;transform:translateY(105%);transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
-.ready .hero-copy h1 .l span{transform:none}
-.ready .hero-copy h1 .l:nth-child(2) span{transition-delay:.12s}
-.hero-copy p{margin-top:22px;max-width:560px;font-size:clamp(16px,1.35vw,19px);color:#c9d4dc;opacity:0;transition:opacity 1s .5s}
-.ready .hero-copy p,.ready .hero-copy .ctas{opacity:1}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;opacity:0;transition:opacity 1s .7s}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;background:none}
-.btn.solid{background:var(--beam);color:#1b1408}
-.btn.solid:hover{background:#fff1d3}
-.btn.ghost{border-color:rgba(255,255,255,.28);color:#fff}
-.btn.ghost:hover{border-color:#fff}
-.btn svg{width:18px;height:18px}
-.scrollhint{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(28px,7vh,72px);font-size:12.5px;color:var(--mist);writing-mode:vertical-rl;letter-spacing:.02em}
-@media(max-width:820px){.scrollhint{display:none}}
+/* dropdown */
+.dd{position:relative}
+.ddb{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 44px 12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left;position:relative;transition:border-color .2s,box-shadow .2s;color:var(--ink)}
+.ddb:hover{border-color:rgba(13,27,34,.32)}
+.ddb[aria-expanded=true]{border-color:var(--ink);box-shadow:0 0 0 4px rgba(13,27,34,.07)}
+.ddb small{font-size:12px;color:var(--muted);font-weight:500}
+.ddb b{font-size:15.5px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ddb svg{position:absolute;right:16px;top:50%;width:14px;height:14px;margin-top:-7px;transition:transform .3s}
+.ddb[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddl{position:absolute;z-index:40;top:calc(100% + 8px);left:0;right:0;max-height:310px;overflow:auto;list-style:none;background:#fff;color:var(--ink);border-radius:16px;padding:6px;box-shadow:0 24px 60px -20px rgba(0,0,0,.4),0 0 0 1px var(--line);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.1,1)}
+.dd.up .ddl{top:auto;bottom:calc(100% + 8px);transform-origin:bottom}
+.dd.open .ddl{opacity:1;transform:none;pointer-events:auto}
+.ddl li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:520;font-size:15px}
+.ddl li:hover,.ddl li.act{background:var(--mist)}
+.ddl li img{width:54px;height:32px;object-fit:cover;border-radius:6px;flex:none}
+.ddl li em{font-style:normal;font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ddl li svg{flex:none;width:16px;height:16px;opacity:0;margin-left:auto}
+.ddl li em+svg{margin-left:8px}
+.ddl li[aria-selected=true] svg{opacity:1}
+.panel .ddb{background:rgba(255,255,255,.94)}
 
-/* tour panels */
-.panel{position:absolute;right:clamp(16px,4vw,48px);top:50%;width:min(430px,calc(100% - 32px));transform:translateY(-40%);opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1);background:rgba(10,24,38,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,230,181,.16);border-radius:22px;padding:26px 26px 22px}
-.panel.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
-.panel .where{font-size:13px;color:var(--mist)}
-.panel h2{font-weight:760;font-size:clamp(38px,4.4vw,62px);margin:8px 0 16px;color:#fff}
-.panel .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.09);font-size:14.5px}
-.panel .row span:first-child{color:var(--mist)}
-.panel .row span:last-child{text-align:right;color:#eef2f4}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
-.chip{font-size:13px;padding:6px 11px;border-radius:999px;background:rgba(255,230,181,.1);color:var(--beam)}
-.chip.a{background:transparent;border:1px dashed rgba(255,230,181,.35)}
-.panel .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.panel .acts .btn{padding:11px 16px;font-size:14px}
-@media(max-width:820px){.panel{top:auto;bottom:16px;transform:translateY(20px);padding:20px}.panel.on{transform:none}.panel h2{margin:4px 0 10px}}
-.progress{position:absolute;left:clamp(16px,4vw,48px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .4s}
-.progress.on{opacity:1}
-.progress button{background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mist);padding:0}
-.progress button i{width:22px;height:2px;background:rgba(255,255,255,.25);transition:width .4s,background .4s}
-.progress button.on{color:#fff}
-.progress button.on i{width:44px;background:var(--beam)}
-@media(max-width:820px){.progress{display:none}}
+/* sections */
+.sec{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+.head .lead{margin-top:16px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
 
-/* light sections */
-.light{background:var(--salt);color:var(--ink);position:relative;z-index:2}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-.sec{padding:clamp(80px,11vw,150px) 0}
-.sec h2{font-weight:760;font-size:clamp(38px,5.6vw,84px);max-width:900px}
-.lead{max-width:620px;margin-top:20px;font-size:clamp(16px,1.3vw,18.5px);color:#3f4c57}
-.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:56px;border-top:1px solid var(--line)}
-.fact{flex:1 1 180px;padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
-.fact b{display:block;font-variation-settings:"wdth" 125;font-weight:780;font-size:clamp(40px,4.6vw,66px);letter-spacing:-.04em;line-height:1}
-.fact span{display:block;margin-top:8px;font-size:14.5px;color:#55626d;max-width:220px}
+/* vetrina */
+.vet{background:var(--paper)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:10px 16px;border-radius:99px;font-size:14.5px;font-weight:560;border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(720px,82vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 24px;margin:0 -24px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.promo{scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(13,27,34,.45);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+.promo:hover{transform:translateY(-4px)}
+.promo .im{aspect-ratio:16/9;overflow:hidden;background:var(--mist)}
+.promo .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.promo:hover .im img{transform:scale(1.035)}
+.promo .tx{display:flex;align-items:center;gap:16px;padding:18px 22px}
+.promo .tx div{flex:1;min-width:0}
+.promo .tx small{font-size:12.5px;color:var(--muted);font-weight:560}
+.promo .tx h3{font-size:21px;font-weight:620;letter-spacing:-.015em}
+.promo .tx .go{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:background .2s,color .2s}
+.promo:hover .go{background:var(--ink);color:#fff}
+.go svg{width:16px;height:16px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,color .2s}
+.arrows button:hover{background:var(--ink);color:#fff}
+.arrows svg{width:18px;height:18px}
+
+/* gruppo bento */
+.grp{background:var(--mist)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:16px}
+.bx{border-radius:var(--r);overflow:hidden;position:relative;background:#fff}
+.bx img{width:100%;height:100%;object-fit:cover}
+.bx figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;font-weight:600;color:#fff;padding:6px 11px;border-radius:99px;background:rgba(9,18,24,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.b1{grid-column:span 5;grid-row:span 4}
+.b2{grid-column:span 7;grid-row:span 2}
+.b3{grid-column:span 4;grid-row:span 2}
+.b4{grid-column:span 3;grid-row:span 2}
+.num{background:var(--ink);color:#fff;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.num b{font-size:clamp(44px,4.4vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.num span{font-size:14.5px;color:rgba(255,255,255,.72)}
+.n1{grid-column:span 3;grid-row:span 1}
+.nums{grid-column:span 12;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nums .num{border-radius:var(--r);min-height:150px}
+.nums .num.o{background:var(--ochre);color:#1d1407}.nums .num.o span{color:rgba(29,20,7,.72)}
+
+/* sedi */
+.sedi .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sede{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 24px 50px -36px rgba(13,27,34,.4);display:flex;flex-direction:column;transition:transform .35s}
+.sede:hover{transform:translateY(-4px)}
+.sede .im{aspect-ratio:4/3;overflow:hidden;position:relative}
+.sede .im img{width:100%;height:100%;object-fit:cover}
+.sede .im span{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;color:#fff;padding:5px 10px;border-radius:99px;background:rgba(9,18,24,.5);backdrop-filter:blur(6px)}
+.sede .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sede h3{font-size:24px}
+.sede p{font-size:14.5px;color:var(--muted)}
+.sede .ln{display:flex;gap:10px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.sede .ln a{font-size:14px;font-weight:600;padding:9px 14px;border-radius:99px;border:1px solid var(--line);transition:background .2s,color .2s}
+.sede .ln a:hover{background:var(--ink);color:#fff}
 
 /* matrix */
-.mx{margin-top:56px;border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden}
-.mx-head,.mx-row{display:grid;grid-template-columns:minmax(150px,1.4fr) repeat(4,minmax(64px,1fr));align-items:center}
-.mx-head{background:var(--ardesia);color:#fff;font-size:13.5px}
-.mx-head div{padding:16px 14px}
-.mx-head div:not(:first-child){text-align:center;font-variation-settings:"wdth" 112;font-weight:600}
-.mx-row{border-top:1px solid var(--line);cursor:pointer;transition:background .25s}
-.mx-row:hover,.mx-row.sel{background:#F6F1E6}
-.mx-row div{padding:13px 14px;font-size:15px}
-.mx-row div:first-child{font-variation-settings:"wdth" 112;font-weight:620}
-.mx-row div:not(:first-child){display:flex;justify-content:center}
-.dot{width:14px;height:14px;border-radius:50%;background:var(--ink)}
-.dot.a{background:transparent;border:2px solid var(--ink)}
-.mx-legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:13.5px;color:#55626d}
-.mx-legend span{display:inline-flex;align-items:center;gap:8px}
-.mx-legend .dot{width:11px;height:11px}
-.mx-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.mx-wrap .mx{min-width:560px}
-.mx-pick{margin-top:18px;font-size:15px;color:#3f4c57;min-height:24px}
-.mx-pick b{color:var(--ink)}
+.mxw{margin-top:56px;background:#fff;border-radius:var(--r);box-shadow:0 1px 0 var(--line);padding:28px}
+.mxtop{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.mxtop h3{font-size:28px}
+.mxtop .dd{width:280px}
+.mx{display:grid;grid-template-columns:1.4fr repeat(4,1fr);font-size:15px}
+.mx>div{padding:11px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;transition:background .25s,opacity .25s}
+.mx .h{font-size:13px;font-weight:600;color:var(--muted);justify-content:center}
+.mx .h:first-child{justify-content:flex-start}
+.mx .c{justify-content:center}
+.mx .b{font-weight:600}
+.mx .dim{opacity:.22}
+.mx .hl{background:rgba(230,164,69,.14)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.dot.a{background:none;border:2px solid var(--ink)}
+.leg{display:flex;gap:22px;margin-top:16px;font-size:13.5px;color:var(--muted)}
+.leg span{display:flex;align-items:center;gap:8px}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}
-.card{grid-column:span 4;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;min-height:220px}
-.card.big{grid-column:span 8;background:var(--ardesia);color:#fff;border:0;position:relative;overflow:hidden}
-.card h3{font-variation-settings:"wdth" 118;font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.1}
-.card p{font-size:15px;color:#55626d}
-.card.big p{color:#b9c6cf;max-width:420px}
-.card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.card li{font-size:13px;padding:6px 11px;border-radius:999px;background:var(--salt);color:#33414c}
-.card.big li{background:rgba(255,255,255,.08);color:#e8eef1}
-.road{position:absolute;right:-40px;bottom:-30px;width:420px;opacity:.9}
-@media(max-width:900px){.card,.card.big{grid-column:span 12}}
+/* motorrad */
+.moto{background:#EEF0F1;overflow:hidden}
+.mstage{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
+.mview{position:relative;aspect-ratio:16/10;border-radius:28px;background:radial-gradient(120% 90% at 50% 40%,#fff 0%,#fff 45%,#EEF0F1 100%);overflow:hidden}
+.mview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .5s,transform .8s cubic-bezier(.2,.7,.1,1)}
+.mview img.out{opacity:0;transform:translateX(-8%) scale(.96)}
+.mview img.pre{opacity:0;transform:translateX(8%) scale(.96)}
+.mview .big{position:absolute;left:24px;top:14px;font-size:clamp(60px,9vw,140px);font-weight:760;letter-spacing:-.05em;line-height:.9;color:rgba(13,27,34,.06);font-variation-settings:"opsz" 96,"wdth" 75;white-space:nowrap;pointer-events:none}
+.minfo h3{font-size:clamp(34px,3.6vw,50px)}
+.minfo .pr{display:flex;gap:28px;margin:18px 0 22px}
+.minfo .pr div{display:flex;flex-direction:column}
+.minfo .pr small{font-size:13px;color:var(--muted)}
+.minfo .pr b{font-size:24px;font-weight:620}
+.mlist{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px}
+.mlist button{border-radius:16px;background:#fff;padding:8px 8px 10px;text-align:left;border:1px solid transparent;transition:border-color .2s,transform .25s}
+.mlist button:hover{transform:translateY(-3px)}
+.mlist button[aria-pressed=true]{border-color:var(--ink)}
+.mlist img{width:100%;aspect-ratio:16/10;object-fit:contain;mix-blend-mode:multiply}
+.mlist span{display:block;font-size:13px;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlist em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.minfo .dd{max-width:300px}
+.mfoot{display:flex;gap:12px;flex-wrap:wrap}
+.btn2{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;transition:transform .25s}
+.btn2:hover{transform:translateY(-2px)}
+.btn3{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:15px}
 
-/* stock */
-.stock{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
-.bars{display:flex;flex-direction:column;gap:9px;margin-top:8px}
-.bar{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:12px;font-size:14.5px}
-.bar i{display:block;height:10px;border-radius:6px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.bars.in .bar i{transform:scaleX(var(--w))}
-.bar b{text-align:right;font-variation-settings:"wdth" 112}
-.tot{font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(90px,13vw,190px);letter-spacing:-.06em;line-height:.85;margin-top:28px}
-.note{font-size:13px;color:#6b7782;margin-top:14px}
-@media(max-width:900px){.stock{grid-template-columns:1fr}}
+/* servizi */
+.svc{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.sv{border-radius:var(--r);padding:26px;background:#fff;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:10px;min-height:230px}
+.sv h3{font-size:22px}
+.sv p{font-size:15px;color:var(--muted)}
+.sv ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.sv li{font-size:13px;font-weight:560;padding:6px 11px;border-radius:99px;background:var(--mist)}
+.sv.ph{padding:0;overflow:hidden;position:relative;grid-row:span 2;color:#fff}
+.sv.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,18,24,.86),rgba(9,18,24,.1) 60%)}
+.sv.ph div{position:relative;z-index:1;margin-top:auto;padding:26px;display:flex;flex-direction:column;gap:10px}
+.sv.ph p{color:rgba(255,255,255,.8)}
+.sv.ph li{background:rgba(255,255,255,.14)}
 
 /* composer */
-.dark{background:var(--sea);color:var(--salt);position:relative;z-index:2}
-.comp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
-.form{background:var(--sea2);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:clamp(20px,3vw,32px)}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-.seg button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:10px 15px;font-size:14.5px;cursor:pointer}
-.seg button.on{background:var(--beam);color:#1b1408;border-color:var(--beam)}
-.fl{display:block;font-size:13px;color:var(--mist);margin:0 0 7px}
-.sel2{width:100%;appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFE6B5' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 40px 14px 16px;font-size:15.5px;margin-bottom:16px}
-.sel2 option{color:#111}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.dd{position:relative;margin-bottom:16px}
-.dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;font-size:15.5px;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
-.dd-btn:hover{border-color:rgba(255,230,181,.4)}
-.dd.open .dd-btn{border-color:var(--beam);background:rgba(255,230,181,.06)}
-.dd-btn svg{width:12px;height:8px;flex:none;transition:transform .25s}
-.dd.open .dd-btn svg{transform:rotate(180deg)}
-.dd-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;list-style:none;background:#13283a;border:1px solid rgba(255,230,181,.2);border-radius:14px;padding:6px;max-height:290px;overflow:auto;box-shadow:0 24px 50px rgba(0,0,0,.45);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.16,1,.3,1)}
-.dd.open .dd-list{opacity:1;transform:none;pointer-events:auto}
-.dd-list li{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:9px;font-size:15px;cursor:pointer;color:#dfe6ea}
-.dd-list li small{font-size:12px;color:var(--mist)}
-.dd-list li[aria-selected=true]{color:var(--beam)}
-.dd-list li[aria-selected=true]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--beam)}
-.dd-list li.act,.dd-list li:hover{background:rgba(255,230,181,.09)}
-.dd-list::-webkit-scrollbar{width:8px}.dd-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.grid2{grid-template-columns:1fr}}
-.bubble{margin-top:6px;background:#DCF8C6;color:#111b21;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:15px;line-height:1.45;white-space:pre-line;min-height:70px}
-.route{font-size:13px;color:var(--mist);margin:14px 0 18px}
-.route b{color:var(--beam);font-weight:600}
-@media(max-width:900px){.comp{grid-template-columns:1fr}}
+.comp{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.comp:before{content:"";position:absolute;inset:-20% -10% auto auto;width:60%;height:120%;background:radial-gradient(closest-side,rgba(230,164,69,.18),transparent);pointer-events:none}
+.cgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start;position:relative}
+.comp .lead{color:rgba(255,255,255,.72)}
+.form{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3 .dd:first-child{grid-column:span 2}
+.phone{background:#0b141a;border-radius:20px;padding:18px;border:1px solid rgba(255,255,255,.08)}
+.phone .top{display:flex;align-items:center;gap:10px;font-size:13.5px;color:rgba(255,255,255,.7);margin-bottom:14px}
+.phone .top i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px}
+.bubble{background:#005c4b;color:#e9fdf6;padding:12px 14px;border-radius:14px 14px 4px 14px;font-size:15px;line-height:1.45;margin-left:auto;max-width:88%;white-space:pre-line;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.route{font-size:13.5px;color:rgba(255,255,255,.66)}
+.route b{color:#fff}
+.form .cta{justify-content:center}
 
-footer{background:#06111c;color:#8ea2b2;font-size:13.5px;position:relative;z-index:2}
-footer .wrap{padding-top:56px;padding-bottom:56px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
-footer b{color:#fff;font-weight:600}
-footer p{margin-top:6px}
-@media(max-width:800px){footer .wrap{grid-template-columns:1fr}}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s,transform 1.1s cubic-bezier(.16,1,.3,1)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}.hero-copy h1 .l span{transform:none}.hero-copy p,.ctas{opacity:1}.bars .bar i{transform:scaleX(var(--w))}}
+footer{background:#08131A;color:#9fb0b7;padding:56px 0 40px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+
+@media (max-width:1080px){
+ .hero-in{grid-template-columns:1fr;align-items:end;gap:28px}
+ .panel{max-width:460px}
+ .sedi .grid{grid-template-columns:repeat(2,1fr)}
+ .mstage{grid-template-columns:1fr}
+ .svc{grid-template-columns:1fr 1fr}
+ .sv.ph{grid-row:auto;grid-column:span 2;min-height:320px}
+}
+@media (max-width:820px){
+ .nav ul,.nav .cta{display:none}.burger{display:block}
+ .nav-in{height:64px;width:calc(100% - 32px)}
+ .nav.open ul{display:flex;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:rgba(13,27,34,.96);border-radius:18px;padding:10px}
+ .wrap{width:calc(100% - 32px)}
+ .hero-in{width:calc(100% - 32px);padding:118px 0 28px;min-height:auto}
+ .hero{min-height:auto;background:#0b1a22}
+ #gl{height:100vh;bottom:auto;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+ .labels{height:100vh;bottom:auto}
+ .hero h1{font-size:44px}
+ .hero:after{background:linear-gradient(180deg,rgba(6,14,19,.55),rgba(6,14,19,.05) 40%,rgba(6,14,19,.45))}
+ .lab b{font-size:11.5px;padding:4px 8px}.lab i{height:20px}
+ .sec{padding:80px 0}
+ .rail{padding:4px 16px 20px;margin:0 -16px}
+ .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;gap:12px}
+ .b1{grid-column:span 2;grid-row:span 2}.b2{grid-column:span 2;grid-row:span 1}.b3,.b4{grid-column:span 1;grid-row:span 1}
+ .nums{grid-template-columns:1fr 1fr;gap:12px}
+ .nums .num{min-height:120px;padding:16px 18px}
+ .sedi .grid{grid-template-columns:1fr}
+ .mxw{padding:16px}
+ .mxtop .dd{width:100%}
+ .mx{font-size:13.5px;grid-template-columns:1.25fr repeat(4,1fr)}
+ .mx>div{padding:9px 4px}
+ .mx .h{font-size:11.5px}
+ .mlist{grid-template-columns:repeat(2,1fr)}
+ .svc{grid-template-columns:1fr}.sv.ph{grid-column:auto}
+ .cgrid{grid-template-columns:1fr;gap:28px}
+ .g3{grid-template-columns:1fr}.g3 .dd:first-child{grid-column:auto}
+ .fg{grid-template-columns:1fr}
+ .arrows{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="demo"><b>Demo di restyling</b> non ufficiale per Gruppo GE, realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Dati e testi presi dal sito attuale.</div>
+<div class="demo">Demo di restyling non ufficiale per Gruppo GE, realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Sedi, marchi, promozioni e moto dal sito attuale.</div>
 
-<nav class="top" aria-label="Principale">
-  <a class="logo" href="#top"><b>Gruppo GE</b><span>Gecar · GT Motor</span></a>
-  <div class="nav-r">
-    <a href="#sedi">Sedi</a><a href="#marchi">Marchi</a><a href="#officina">Officina</a><a href="#usato">Parco auto</a>
-    <a class="wa" href="#scrivici">Scrivici su WhatsApp</a>
-  </div>
-</nav>
+<header class="nav" id="nav">
+ <div class="nav-in">
+  <a class="logo" href="#top"><i>GE</i><span>Gruppo GE<small>Gecar e GT Motor</small></span></a>
+  <ul id="menu">
+   <li><a href="#vetrina">In vetrina</a></li>
+   <li><a href="#sedi">Sedi</a></li>
+   <li><a href="#motorrad">BMW Motorrad</a></li>
+   <li><a href="#assistenza">Assistenza</a></li>
+  </ul>
+  <a class="cta" href="#scrivi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Scrivici</a>
+  <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</header>
 
 <main id="top">
-<section class="stage" id="sedi" aria-label="La Riviera e le sedi">
-  <div class="sticky">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="fallback"></div>
-    <div class="vignette"></div>
-    <div class="labels" id="labels" aria-hidden="true"></div>
-
-    <div class="hero-copy" id="heroCopy">
-      <h1 class="x"><span class="l"><span>Tutta la Riviera,</span></span><span class="l"><span>una strada sola.</span></span></h1>
-      <p>Dal 1968 Gecar e GT Motor portano 13 marchi in vendita e 15 in assistenza lungo la costa ligure: da Arma di Taggia a Chiavari, 8 sedi e 17 showroom.</p>
-      <div class="ctas">
-        <a class="btn solid" href="#scrivici"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a>
-        <a class="btn ghost" href="#marchi">Chi vende cosa, dove</a>
-      </div>
-    </div>
-    <div class="scrollhint">Scorri lungo l'Aurelia</div>
-
-    <div class="progress" id="prog"></div>
-    <div id="panels"></div>
+<section class="hero" id="hero">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="labels" id="labels" aria-hidden="true"></div>
+ <div class="hero-in">
+  <div>
+   <h1>Da Ponente a Levante, la stessa cura.</h1>
+   <p class="sub">Dal 1968 Gruppo GE, con Gecar e GT Motor, vende e assiste auto e moto in Liguria: 13 marchi in vendita, 15 in assistenza, quattro città affacciate sul mare.</p>
+   <div class="acts">
+    <a class="cta" href="#vetrina">Guarda le promozioni</a>
+    <a class="ghost" href="#sedi">Trova la sede più vicina</a>
+   </div>
   </div>
+  <aside class="panel" aria-label="Sede selezionata">
+   <div class="dd up" id="ddHero" data-label="La sede sulla costa"></div>
+   <div class="ph" style="margin-top:12px"><img id="hImg" src="img/s_genova.webp" alt="Genova vista dall'alto"><span id="hWhere">Val Bisagno</span></div>
+   <div class="meta">
+    <h3 id="hName">Genova</h3>
+    <p id="hAddr">Lungo Bisagno Dalmazia e Via Pedullà</p>
+    <div class="chips" id="hChips"></div>
+    <a class="tel" id="hTel" href="tel:+390108377300">010 8377300</a>
+   </div>
+  </aside>
+ </div>
 </section>
 
-<div class="light">
-  <section class="sec" id="gruppo">
-    <div class="wrap">
-      <h2 class="x reveal">Due concessionarie, un gruppo di famiglia ligure.</h2>
-      <p class="lead reveal">Gruppo GE nasce a Genova nel 1968. Oggi, con Gecar e GT Motor, segue chi guida su due e su quattro ruote: dalla scelta del veicolo fino al tagliando, con uno showroom dedicato ai veicoli commerciali.</p>
-      <div class="facts reveal">
-        <div class="fact"><b>1968</b><span>l'anno di nascita, a Genova</span></div>
-        <div class="fact"><b>13</b><span>marchi in vendita, 15 in assistenza</span></div>
-        <div class="fact"><b>8</b><span>sedi e 17 showroom in Liguria</span></div>
-        <div class="fact"><b>180+</b><span>professionisti nel gruppo</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="marchi" style="padding-top:0">
-    <div class="wrap">
-      <h2 class="x reveal">Chi vende cosa, dove.</h2>
-      <p class="lead reveal">Tocca un marchio: vedi subito in quali città trovi vendita e assistenza, e la sede si accende sulla mappa in alto.</p>
-      <div class="mx-wrap reveal"><div class="mx" id="mx" role="table" aria-label="Marchi per sede"></div></div>
-      <div class="mx-legend"><span><i class="dot"></i>Vendita e assistenza</span><span><i class="dot a"></i>Solo assistenza</span></div>
-      <p class="mx-pick" id="mxPick" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <section class="sec" id="officina" style="padding-top:0">
-    <div class="wrap">
-      <h2 class="x reveal">Dopo l'acquisto, siamo ancora qui.</h2>
-      <div class="svc">
-        <article class="card big reveal">
-          <h3>Officina e assistenza</h3>
-          <p>Tagliandi, centro revisioni, pneumatici, ricambi e accessori. A Genova prenoti l'officina direttamente su WhatsApp.</p>
-          <ul><li>Prenota tagliando</li><li>Centro revisioni</li><li>Pneumatici</li><li>Ricambi e accessori</li><li>Toyota Speed Service</li></ul>
-          <svg class="road" viewBox="0 0 420 200" fill="none" aria-hidden="true"><path d="M0 190 C120 170 160 90 260 80 S400 20 420 10" stroke="rgba(255,230,181,.35)" stroke-width="2"/><path d="M0 190 C120 170 160 90 260 80 S400 20 420 10" stroke="#FFE6B5" stroke-width="2" stroke-dasharray="6 18"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1.4s" repeatCount="indefinite"/></path></svg>
-        </article>
-        <article class="card reveal">
-          <h3>Mobilità su misura</h3>
-          <p>Noleggio, flotte aziendali, finanziamenti e assicurazioni, con Toyota Easy Pay e il servizio pick up and delivery.</p>
-          <ul><li>Noleggio</li><li>Flotte</li><li>Finanziamenti</li><li>Assicurazioni</li></ul>
-        </article>
-        <article class="card reveal">
-          <h3>Veicoli commerciali</h3>
-          <p>Uno showroom intero dedicato al lavoro, in Via Adamoli 471/B a Genova: Toyota, Citroën, Opel e Peugeot.</p>
-          <ul><li>010 8377392</li></ul>
-        </article>
-        <article class="card reveal">
-          <h3>Autolet, il centro dell'usato</h3>
-          <p>Usato selezionato e valutazione della tua auto, in Via Pedullà 27 a Genova.</p>
-          <ul><li>Valutazione usato</li><li>010 8377176</li></ul>
-        </article>
-        <article class="card reveal">
-          <h3>BMW Motorrad e Nautica</h3>
-          <p>Le due ruote con lo shop BMW Motorrad e un reparto nautica, per chi in Liguria si muove anche via mare.</p>
-          <ul><li>Shop BMW Motorrad</li><li>Nautica</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="usato" style="padding-top:0">
-    <div class="wrap stock">
-      <div>
-        <h2 class="x reveal">Il parco auto, a colpo d'occhio.</h2>
-        <p class="lead reveal">Le vetture pubblicate sul sito, divise per marca. Nel nuovo sito questo riquadro si aggiorna da solo e porta alla scheda di ogni auto.</p>
-        <div class="tot reveal" id="tot">0</div>
-        <p class="note">Vetture online al 28 novembre 2026, lette dal sito attuale.</p>
-      </div>
-      <div class="bars" id="bars"></div>
-    </div>
-  </section>
-</div>
-
-<section class="dark sec" id="scrivici">
-  <div class="wrap comp">
-    <div>
-      <h2 class="x reveal">Un messaggio, alla persona giusta.</h2>
-      <p class="lead reveal" style="color:#b9c6cf">Scegli cosa ti serve, il marchio e la sede: il messaggio parte già scritto verso il numero WhatsApp corretto, vendita oppure officina.</p>
-    </div>
-    <div class="form reveal">
-      <div class="seg" id="seg" role="group" aria-label="Motivo">
-        <button class="on" data-v="nuova">Auto nuova</button><button data-v="usato">Usato</button><button data-v="officina">Officina</button><button data-v="test">Test drive</button>
-      </div>
-      <div class="grid2">
-        <div><label class="fl" for="fBrand">Marchio</label><select class="sel2" id="fBrand"></select></div>
-        <div><label class="fl" for="fSede">Sede</label><select class="sel2" id="fSede"></select></div>
-      </div>
-      <span class="fl">Anteprima del messaggio</span>
-      <div class="bubble" id="bubble"></div>
-      <p class="route" id="route"></p>
-      <a class="btn solid" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Apri WhatsApp</a>
-    </div>
+<section class="sec vet" id="vetrina">
+ <div class="wrap">
+  <div class="head">
+   <div><h2 class="rv">In vetrina questo mese.</h2><p class="lead rv">Le offerte in corso sul sito di Gruppo GE, con il link alla promozione completa.</p></div>
+   <div class="arrows"><button id="pv" aria-label="Precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx" aria-label="Successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
+  <div class="tabs rv" id="ptabs" role="group" aria-label="Filtra per tipo"></div>
+  <div class="rail" id="rail" style="margin-top:22px"></div>
+ </div>
+</section>
+
+<section class="sec grp" id="gruppo">
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Un gruppo ligure, dal 1968.</h2><p class="lead rv">Nato a Genova, oggi segue chi guida su due e quattro ruote: showroom, officine, usato Autolet, veicoli commerciali e lo shop BMW Motorrad.</p></div></div>
+  <div class="bento">
+   <figure class="bx b1 rv"><img src="img/fb1.webp" alt="La sede Gruppo GE di Genova vista dall'alto" loading="lazy"><figcaption>Genova, Val Bisagno</figcaption></figure>
+   <figure class="bx b2 rv"><img src="img/img1.webp" alt="Gamma BMW Motorrad in esposizione" loading="lazy"><figcaption>BMW Motorrad</figcaption></figure>
+   <figure class="bx b3 rv"><img src="img/wa2.webp" alt="Ingresso della sede Gruppo GE" loading="lazy"><figcaption>La sede GE</figcaption></figure>
+   <figure class="bx b4 rv"><img src="img/wa1.webp" alt="Showroom Omoda e Jaecoo" loading="lazy"><figcaption>Omoda e Jaecoo</figcaption></figure>
+   <div class="nums">
+    <div class="num rv"><b>1968</b><span>l'anno di nascita, a Genova</span></div>
+    <div class="num o rv"><b>13</b><span>marchi in vendita, 15 in assistenza</span></div>
+    <div class="num rv"><b>17</b><span>showroom in 8 sedi liguri</span></div>
+    <div class="num rv"><b>180+</b><span>professionisti nel gruppo</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec sedi" id="sedi">
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Quattro città, un solo numero di riferimento.</h2><p class="lead rv">Da Arma di Taggia a Chiavari: ogni sede con i suoi marchi, il telefono e le indicazioni.</p></div></div>
+  <div class="grid" id="sgrid"></div>
+  <div class="mxw rv">
+   <div class="mxtop"><div><h3>Chi vende cosa, dove.</h3><p class="lead" style="font-size:15px;margin-top:6px">Scegli un marchio: restano accese solo le sedi che lo trattano.</p></div><div class="dd" id="ddMx" data-label="Marchio"></div></div>
+   <div class="mx" id="mx" role="table" aria-label="Marchi per sede"></div>
+   <div class="leg"><span><i class="dot"></i>Vendita e assistenza</span><span><i class="dot a"></i>Solo assistenza</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec moto" id="motorrad">
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">BMW Motorrad, in riva al mare.</h2><p class="lead rv">Concessionaria ufficiale con shop dedicato. Scegli una moto per vederla e scrivere al reparto.</p></div></div>
+  <div class="mstage rv">
+   <div class="mview" id="mview"><div class="big" id="mbig">R 1300 GS</div><img id="mimg" src="img/m_0m21.webp" alt=""></div>
+   <div class="minfo">
+    <div class="dd" id="ddCat" data-label="Categoria"></div>
+    <h3 id="mname" style="margin-top:24px">R 1300 GS</h3>
+    <div class="pr"><div><small>Categoria</small><b id="mcat">Adventure</b></div><div><small>Cilindrata</small><b id="mcc">1.300 cc</b></div><div><small>Da</small><b id="mpr">€ 20.850</b></div></div>
+    <div class="mfoot"><a class="btn2" id="mwa" href="#" target="_blank" rel="noopener">Chiedi un test ride</a><a class="btn3" href="https://www.gruppoge.it/moto-bmw-motorrad/" target="_blank" rel="noopener">Tutta la gamma</a></div>
+   </div>
+  </div>
+  <div class="mlist" id="mlist"></div>
+ </div>
+</section>
+
+<section class="sec" id="assistenza">
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Dopo l'acquisto, siamo ancora qui.</h2><p class="lead rv">Officina, revisioni, gomme, ricambi e mobilità: tutto dentro il gruppo.</p></div></div>
+  <div class="svc">
+   <article class="sv ph rv"><img src="img/ricambi.webp" alt="Ricambi originali" loading="lazy"><div><h3>Officina e assistenza</h3><p>Tagliandi, centro revisioni, pneumatici, ricambi e accessori. A Genova l'officina si prenota anche su WhatsApp.</p><ul><li>Prenota tagliando</li><li>Revisioni</li><li>Pneumatici</li><li>Toyota Speed Service</li></ul></div></article>
+   <article class="sv rv"><h3>Autolet, l'usato</h3><p>Usato selezionato e valutazione della tua auto, in Via Pedullà 27 a Genova.</p><ul><li>Valutazione usato</li><li>010 8377176</li></ul></article>
+   <article class="sv rv"><h3>Veicoli commerciali</h3><p>Uno showroom dedicato al lavoro in Via Adamoli 471/B: Toyota, Citroën, Opel e Peugeot.</p><ul><li>010 8377392</li></ul></article>
+   <article class="sv rv"><h3>Mobilità su misura</h3><p>Noleggio, flotte, finanziamenti e assicurazioni, con Toyota Easy Pay.</p><ul><li>Noleggio</li><li>Flotte</li><li>Finanziamenti</li></ul></article>
+   <article class="sv rv"><h3>Pick up and delivery</h3><p>Ritiriamo l'auto a casa o in ufficio e la riportiamo dopo l'intervento.</p><ul><li>Ritiro</li><li>Consegna</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec comp" id="scrivi">
+ <div class="wrap cgrid">
+  <div><h2 class="rv">Un messaggio, alla persona giusta.</h2><p class="lead rv" style="margin-top:16px">Scegli cosa ti serve, il marchio e la sede. Il messaggio parte già scritto verso il numero WhatsApp corretto, vendita oppure officina.</p></div>
+  <div class="form rv">
+   <div class="g3">
+    <div class="dd" id="ddMot" data-label="Mi serve"></div>
+    <div class="dd" id="ddBr" data-label="Marchio"></div>
+    <div class="dd" id="ddSe" data-label="Sede"></div>
+   </div>
+   <div class="phone"><div class="top"><i>GE</i><span id="rto">Gruppo GE, vendita</span></div><div class="bubble" id="bubble"></div></div>
+   <p class="route" id="route"></p>
+   <a class="cta" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Apri WhatsApp</a>
+  </div>
+ </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div><b>Gruppo GE S.p.A.</b><p>Via Lungo Bisagno Dalmazia 69D, Genova<br>+39 010 8377300</p></div>
-    <div><b>Gecar S.p.A. e GT Motor S.p.A.</b><p>Iscritte al registro RUI (IVASS) per la distribuzione assicurativa.</p></div>
-    <div><b>Questa è una demo</b><p>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</p></div>
-  </div>
+ <div class="wrap fg">
+  <div><b>Gruppo GE S.p.A.</b>Via Lungo Bisagno Dalmazia 69D, Genova<br>+39 010 8377300</div>
+  <div><b>Gecar S.p.A. e GT Motor S.p.A.</b>Iscritte al registro RUI (IVASS) per la distribuzione assicurativa.</div>
+  <div><b>Questa è una demo</b>Restyling dimostrativo non ufficiale realizzato da CarlHost. Marchi e immagini appartengono ai rispettivi titolari. Pagina non indicizzata.</div>
+ </div>
 </footer>
 
 <script>
-/* ---------- data (from gruppoge.it) ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SEDI=[
- {id:"taggia",name:"Arma di Taggia",lon:7.855,lat:43.83,where:"Riviera di Ponente",addr:"Via Regione Periane 9",tel:"0184 477944",v:["Toyota","Lexus"],a:["BMW Motorrad"]},
- {id:"savona",name:"Savona",lon:8.48,lat:44.305,where:"Riviera di Ponente",addr:"Via Nazionale al Piemonte 31r",tel:"019 805687",v:["Kia","Mazda","Toyota","Lexus"],a:[]},
- {id:"genova",name:"Genova",lon:8.93,lat:44.41,where:"Val Bisagno",addr:"Lungo Bisagno Dalmazia e Via Pedullà",tel:"010 8377300",v:["Toyota","Lexus","Suzuki","Hyundai","Kia","Mazda","Peugeot","Opel","Citroën","Lepas","Omoda","Jaecoo","BMW Motorrad"],a:["BMW","MINI"],extra:"Officina su WhatsApp: 331 619 0067 e 337 102 6017"},
- {id:"chiavari",name:"Chiavari",lon:9.32,lat:44.315,where:"Riviera di Levante",addr:"Via Fiume 1",tel:"0185 370010",v:["Kia","Mazda","BMW Motorrad","Toyota","Lexus","Suzuki","Hyundai"],a:[]}
+ {id:"taggia",name:"Arma di Taggia",short:"Taggia",where:"Riviera di Ponente",addr:"Via Regione Periane 9",tel:"0184 477944",v:["Toyota","Lexus"],a:["BMW Motorrad"],img:"s_taggia",x:-1080},
+ {id:"savona",name:"Savona",short:"Savona",where:"Riviera di Ponente",addr:"Via Nazionale al Piemonte 31r",tel:"019 805687",v:["Kia","Mazda","Toyota","Lexus"],a:[],img:"s_savona",x:-430},
+ {id:"genova",name:"Genova",short:"Genova",where:"Val Bisagno",addr:"Lungo Bisagno Dalmazia e Via Pedullà",tel:"010 8377300",v:["Toyota","Lexus","Suzuki","Hyundai","Kia","Mazda","Peugeot","Opel","Citroën","Lepas","Omoda","Jaecoo","BMW Motorrad"],a:["BMW","MINI"],img:"s_genova",x:40},
+ {id:"chiavari",name:"Chiavari",short:"Chiavari",where:"Riviera di Levante",addr:"Via Fiume 1",tel:"0185 370010",v:["Kia","Mazda","BMW Motorrad","Toyota","Lexus","Suzuki","Hyundai"],a:[],img:"s_chiavari",x:560}
 ];
 const BRANDS=["Toyota","Lexus","Suzuki","Hyundai","Kia","Mazda","Peugeot","Opel","Citroën","Lepas","Omoda","Jaecoo","BMW Motorrad","BMW","MINI"];
 const GT=["Toyota","Lexus","Suzuki","Hyundai"];
-const STOCK=[["Hyundai",10],["Kia",9],["Opel",9],["Toyota",8],["Citroën",5],["Suzuki",5],["Peugeot",4],["Volkswagen",4],["Mazda",3],["Audi",2],["Altri marchi",6]];
-window.__sel=null;
+const PROMO=[
+ {img:"p_208",b:"Peugeot",t:"208, Lion Days",k:"auto",u:"https://www.gruppoge.it/promozioni/nuovo/peugeot-lion-days/"},
+ {img:"p_chr",b:"Toyota",t:"Nuovo C-HR+ full electric",k:"elettriche",u:"https://www.gruppoge.it/promozioni/nuovo/toyota-c-hr/"},
+ {img:"p_seltos",b:"Kia",t:"Nuova Seltos, anche GPL e 4x4",k:"auto",u:"https://www.gruppoge.it/promozioni/nuovo/kia-seltos/"},
+ {img:"p_c3",b:"Citroën",t:"C3 Hybrid, cambio automatico",k:"auto",u:"https://www.gruppoge.it/promozioni/nuovo/citroen-c3-you/"},
+ {img:"p_j5",b:"Jaecoo",t:"Jaecoo 5, change your habitat",k:"auto",u:"https://www.gruppoge.it/promozioni/nuovo/jaecoo-5/"},
+ {img:"p_cx60",b:"Mazda",t:"CX-60, il carburante lo mettiamo noi",k:"auto",u:"https://www.gruppoge.it/promozioni/nuovo/mazda-cx-60/"},
+ {img:"p_i20",b:"Hyundai",t:"i20 Black Friday, 0 € di anticipo",k:"auto",u:"https://www.gruppoge.it/promozioni/nuovo/hyundai-i20/"},
+ {img:"p_ce02",b:"BMW Motorrad",t:"CE 02, be loud",k:"moto",u:"https://www.gruppoge.it/moto-bmw-motorrad/"}
+];
+const MOTO=[
+ {i:"m_0m21",n:"R 1300 GS",c:"Adventure",cc:"1.300 cc",p:"€ 20.850"},
+ {i:"m_0k61",n:"F 900 GS",c:"Adventure",cc:"895 cc",p:"€ 14.600"},
+ {i:"m_0b09",n:"F 850 GS",c:"Adventure",cc:"853 cc",p:"€ 13.100"},
+ {i:"m_0b08",n:"F 750 GS",c:"Adventure",cc:"853 cc",p:"€ 10.300"},
+ {i:"m_0k21",n:"F 900 XR",c:"Adventure",cc:"895 cc",p:"€ 11.350"},
+ {i:"m_0l01",n:"R 1250 RT",c:"Tour",cc:"1.254 cc",p:"€ 20.800"},
+ {i:"m_0j71",n:"R 1250 R",c:"Roadster",cc:"1.254 cc",p:"€ 15.100"},
+ {i:"m_0g41",n:"G 310 R",c:"Roadster",cc:"313 cc",p:"€ 5.700"},
+ {i:"m_0l21",n:"R 18 Classic",c:"Heritage",cc:"1.802 cc",p:"€ 25.500"},
+ {i:"m_c400gt",n:"C 400 GT",c:"Urban",cc:"350 cc",p:"€ 8.000"}
+];
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>',chev='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>',arr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+function DD(el,opts,val,onch,sub,img){const id=el.id+"L";
+ el.innerHTML=`<button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}"><small>${el.dataset.label}</small><b></b>${chev}</button><ul class="ddl" role="listbox" id="${id}">${opts.map((o,i)=>`<li role="option" aria-selected="false">${img&&img[i]?`<img src="img/${img[i]}.webp" alt="" loading="lazy">`:""}<span>${o}</span>${sub&&sub[i]?`<em>${sub[i]}</em>`:""}${chk}</li>`).join("")}</ul>`;
+ const b=el.querySelector(".ddb"),li=[...el.querySelectorAll("li")];let cur=Math.max(0,opts.indexOf(val)),act=cur;
+ const set=(i,f)=>{cur=i;li.forEach((x,k)=>x.setAttribute("aria-selected",k===i));b.querySelector("b").textContent=opts[i];if(f)onch(opts[i],i)};
+ const hi=i=>{act=(i+li.length)%li.length;li.forEach((x,k)=>x.classList.toggle("act",k===act));li[act].scrollIntoView({block:"nearest"})};
+ const open=o=>{document.querySelectorAll(".dd.open").forEach(d=>{if(d!==el){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});el.classList.toggle("open",o);b.setAttribute("aria-expanded",o);if(o)hi(cur)};
+ b.onclick=()=>open(!el.classList.contains("open"));
+ b.onkeydown=e=>{const o=el.classList.contains("open");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!o)open(true);else hi(act+(e.key==="ArrowDown"?1:-1))}else if((e.key==="Enter"||e.key===" ")&&o){e.preventDefault();set(act,true);open(false)}else if(e.key==="Escape")open(false)};
+ li.forEach((x,k)=>{x.onclick=()=>{set(k,true);open(false);b.focus()};x.onmousemove=()=>hi(k)});set(cur,false);
+ return{set:v=>{const i=opts.indexOf(v);if(i>=0)set(i,false)},rebuild:(o2,v2)=>DD(el,o2,v2,onch,sub,img)};}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))$$(".dd.open").forEach(d=>{d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")})});
+
+/* nav */
+const nav=$("#nav"),db=$(".demo");
+function onS(){const y=scrollY;nav.style.top=Math.max(0,db.offsetHeight-y)+"px";nav.classList.toggle("solid",y>40)}
+addEventListener("scroll",onS,{passive:true});onS();
+$("#burger").onclick=()=>{const o=nav.classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$$("#menu a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
+
+/* hero panel */
+window.__sede=2;
+function showSede(i){window.__sede=i;const s=SEDI[i],im=$("#hImg");
+ im.classList.add("swap");setTimeout(()=>{im.src=`img/${s.img}.webp`;im.alt=s.name;im.onload=()=>im.classList.remove("swap");if(im.complete)im.classList.remove("swap")},220);
+ $("#hName").textContent=s.name;$("#hWhere").textContent=s.where;$("#hAddr").textContent=s.addr;
+ $("#hTel").textContent=s.tel;$("#hTel").href="tel:+39"+s.tel.replace(/\s/g,"");
+ $("#hChips").innerHTML=s.v.map(b=>`<span>${b}</span>`).join("")+s.a.map(b=>`<span class="a" title="Solo assistenza">${b}</span>`).join("");}
+const heroDD=DD($("#ddHero"),SEDI.map(s=>s.name),"Genova",(v,i)=>showSede(i),SEDI.map(s=>s.where),SEDI.map(s=>s.img));
+showSede(2);
+
+/* promo rail */
+const rail=$("#rail"),kinds=[["tutte","Tutte"],["auto","Auto"],["elettriche","Elettriche"],["moto","Moto"]];
+$("#ptabs").innerHTML=kinds.map(([k,l],i)=>`<button aria-pressed="${i===0}" data-k="${k}">${l}</button>`).join("");
+function rp(k){rail.innerHTML=PROMO.filter(p=>k==="tutte"||p.k===k).map(p=>`<a class="promo" href="${p.u}" target="_blank" rel="noopener"><div class="im"><img src="img/${p.img}.webp" alt="${p.b} ${p.t}" loading="lazy"></div><div class="tx"><div><small>${p.b}</small><h3>${p.t}</h3></div><span class="go">${arr}</span></div></a>`).join("");rail.scrollLeft=0}
+$("#ptabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#ptabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));rp(b.dataset.k)};rp("tutte");
+const step=()=>(rail.querySelector(".promo")?.offsetWidth||600)+20;
+$("#pv").onclick=()=>rail.scrollBy({left:-step(),behavior:"smooth"});$("#nx").onclick=()=>rail.scrollBy({left:step(),behavior:"smooth"});
+
+/* sedi */
+$("#sgrid").innerHTML=SEDI.map((s,i)=>`<article class="sede rv"><div class="im"><img src="img/${s.img}.webp" alt="${s.name}" loading="lazy"><span>${s.where}</span></div><div class="bd"><h3>${s.name}</h3><p>${s.addr}</p><p>${s.v.length} marchi in vendita${s.a.length?`, ${s.a.length} in sola assistenza`:""}</p><div class="ln"><a href="tel:+39${s.tel.replace(/\s/g,"")}">${s.tel}</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Gruppo GE "+s.addr+" "+s.name)}" target="_blank" rel="noopener">Indicazioni</a></div></div></article>`).join("");
+
+/* matrix */
+const mx=$("#mx");
+mx.innerHTML=`<div class="h" role="columnheader">Marchio</div>${SEDI.map(s=>`<div class="h" role="columnheader" data-s="${s.id}">${s.short}</div>`).join("")}`+BRANDS.map(b=>`<div class="b" role="cell" data-b="${b}">${b}</div>${SEDI.map(s=>`<div class="c" role="cell" data-b="${b}" data-s="${s.id}">${s.v.includes(b)?'<i class="dot" title="Vendita e assistenza"></i>':s.a.includes(b)?'<i class="dot a" title="Solo assistenza"></i>':''}</div>`).join("")}`).join("");
+function mxSel(b){$$("#mx [data-b]").forEach(c=>{const on=b==="Tutti i marchi"||c.dataset.b===b;c.classList.toggle("dim",!on);c.classList.toggle("hl",on&&b!=="Tutti i marchi"&&!!c.querySelector(".dot"))})}
+DD($("#ddMx"),["Tutti i marchi",...BRANDS],"Tutti i marchi",v=>{mxSel(v);if(v!=="Tutti i marchi")setBrand(v)});
+
+/* motorrad */
+let mi=0;const mimg=$("#mimg");
+function showM(i){mi=i;const m=MOTO[i];
+ $("#mname").textContent=m.n;$("#mbig").textContent=m.n;$("#mcat").textContent=m.c;$("#mcc").textContent=m.cc;$("#mpr").textContent=m.p;
+ $("#mwa").href=`https://wa.me/393316154116?text=${encodeURIComponent(`Salve, vorrei provare la BMW ${m.n}. Quando posso passare in concessionaria?`)}`;
+ mimg.classList.add("out");setTimeout(()=>{mimg.src=`img/${m.i}.webp`;mimg.alt="BMW "+m.n;mimg.classList.remove("out");mimg.classList.add("pre");requestAnimationFrame(()=>requestAnimationFrame(()=>mimg.classList.remove("pre")))},260);
+ $$("#mlist button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i))}
+function ml(cat){const L=MOTO.map((m,i)=>[m,i]).filter(([m])=>cat==="Tutte"||m.c===cat);
+ $("#mlist").innerHTML=L.map(([m,i])=>`<button data-i="${i}" aria-pressed="${i===mi}"><img src="img/${m.i}.webp" alt="" loading="lazy"><span>${m.n}</span><em>da ${m.p}</em></button>`).join("");
+ if(!L.some(([,i])=>i===mi))showM(L[0][1]);}
+$("#mlist").onclick=e=>{const b=e.target.closest("button");if(b)showM(+b.dataset.i)};
+const cats=["Tutte","Adventure","Roadster","Tour","Heritage","Urban"];
+DD($("#ddCat"),cats,"Tutte",v=>ml(v),cats.map(c=>c==="Tutte"?MOTO.length+" moto":MOTO.filter(m=>m.c===c).length+""));
+ml("Tutte");showM(0);
+
+/* composer */
+const MOT=["Un'auto nuova","Un'auto usata","Officina e tagliando","Un test drive"];
+let mot=0,br="Toyota",se="Genova";
+function sediFor(b){return SEDI.filter(s=>s.v.includes(b)||s.a.includes(b))}
+let seDD;
+function buildSe(){const L=sediFor(br).map(s=>s.name);if(!L.includes(se))se=L.includes("Genova")?"Genova":L[0];seDD=DD($("#ddSe"),L,se,v=>{se=v;upd()},sediFor(br).map(s=>s.where))}
+function upd(){const b=br,s=se;
+ const txt=[`Buongiorno, vorrei un preventivo per una ${b} nuova presso la sede di ${s}.`,`Buongiorno, cerco un'auto usata: cosa avete disponibile presso la sede di ${s}?`,`Buongiorno, vorrei prenotare un intervento in officina per la mia ${b}, sede di ${s}.`,`Buongiorno, vorrei prenotare un test drive di una ${b} presso la sede di ${s}.`][mot];
+ let num="393316154116",lab="Gruppo GE, vendita";
+ if(mot===2&&s==="Genova"){if(GT.includes(b)){num="393371026017";lab="Officina GT Motor, Genova"}else{num="393316190067";lab="Officina Gecar, Genova"}}
+ $("#bubble").textContent=txt;$("#rto").textContent=lab;$("#route").innerHTML=`Il messaggio arriva a <b>${lab}</b>.`;$("#send").href=`https://wa.me/${num}?text=${encodeURIComponent(txt)}`}
+DD($("#ddMot"),MOT,MOT[0],(v,i)=>{mot=i;upd()});
+const onBr=v=>{br=v;buildSe();upd()};
+function setBrand(v){br=v;DD($("#ddBr"),BRANDS,v,onBr);buildSe();upd()}
+setBrand("Toyota");
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+$$(".rv").forEach(e=>io.observe(e));
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from "three";
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canvas=document.getElementById("gl");
-let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});}catch(e){document.body.classList.add("no-gl");}
-if(renderer){
-const mobile=innerWidth<820;
-renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));
-renderer.setClearColor(0x0A1826,1);
-const scene=new THREE.Scene();
-scene.fog=new THREE.FogExp2(0x0A1826,0.055);
-const cam=new THREE.PerspectiveCamera(mobile?52:38,1,0.1,200);
+import {Water} from "three/addons/objects/Water.js";
+import {Sky} from "three/addons/objects/Sky.js";
+const cv=document.getElementById("gl"),hero=document.getElementById("hero"),labs=document.getElementById("labels");
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"})}catch(e){}
+if(R){
+const mob=()=>innerWidth<820;
+R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.6));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.5;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,1,20000);
 
-/* projection lon/lat -> x,z (north = -z) */
-const K=7.2;const proj=(lon,lat)=>new THREE.Vector3((lon-8.6)*K*0.72*1.4,0,-(lat-44.1)*K*1.4);
-const COAST=[[7.50,43.785],[7.60,43.79],[7.67,43.78],[7.78,43.815],[7.855,43.83],[8.03,43.875],[8.08,43.91],[8.17,44.005],[8.22,44.05],[8.26,44.13],[8.34,44.17],[8.415,44.205],[8.48,44.305],[8.58,44.36],[8.68,44.40],[8.75,44.425],[8.93,44.405],[9.03,44.38],[9.155,44.35],[9.23,44.345],[9.32,44.315],[9.39,44.27],[9.61,44.17],[9.82,44.105],[9.95,44.06]];
-const curve=new THREE.CatmullRomCurve3(COAST.map(([a,b])=>proj(a,b)),false,"centripetal");
+/* procedural tileable water normals */
+function normals(){const N=256,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d"),d=x.createImageData(N,N);
+ let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;const W=[];
+ for(let i=0;i<30;i++){let kx=Math.round((r()*2-1)*11),ky=Math.round((r()*2-1)*11);if(!kx&&!ky)kx=2;const k=Math.hypot(kx,ky);W.push([kx,ky,(.5+r())/k,r()*6.283])}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){let dx=0,dy=0;for(const[kx,ky,a,p]of W){const c2=Math.cos(6.283*(kx*i+ky*j)/N+p)*a;dx+=c2*kx;dy+=c2*ky}
+  const nx=-dx*.16,ny=-dy*.16,l=Math.hypot(nx,ny,1),o=(j*N+i)*4;d.data[o]=(nx/l*.5+.5)*255;d.data[o+1]=(ny/l*.5+.5)*255;d.data[o+2]=(1/l*.5+.5)*255;d.data[o+3]=255}
+ x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
 
-/* noise */
-function hash(x,y){const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);}
-function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
- const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
-function fbm(x,y){let s=0,a=.5,f=1;for(let i=0;i<5;i++){s+=a*vnoise(x*f,y*f);f*=2.03;a*=.5;}return s;}
+const water=new Water(new THREE.PlaneGeometry(12000,12000),{textureWidth:512,textureHeight:512,waterNormals:normals(),sunDirection:new THREE.Vector3(),sunColor:0xffd9a8,waterColor:0x072835,distortionScale:2.6,fog:false});
+water.rotation.x=-Math.PI/2;water.material.uniforms.size.value=1.6;scene.add(water);
+const sky=new Sky();sky.scale.setScalar(12000);scene.add(sky);
+const U=sky.material.uniforms;U.turbidity.value=7;U.rayleigh.value=2.6;U.mieCoefficient.value=.006;U.mieDirectionalG.value=.88;
+const sun=new THREE.Vector3();
+function setSun(el){sun.setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-el),THREE.MathUtils.degToRad(206));U.sunPosition.value.copy(sun);water.material.uniforms.sunDirection.value.copy(sun).normalize()}
 
-/* land: ribbon from coast inland */
-const NU=mobile?260:420,NV=mobile?46:70,DEPTH=4.2;
-const pos=new Float32Array((NU+1)*(NV+1)*3),hh=new Float32Array((NU+1)*(NV+1));
-const up=new THREE.Vector3(0,1,0);
-for(let i=0;i<=NU;i++){
- const t=i/NU,c=curve.getPointAt(t),tan=curve.getTangentAt(t);
- const n=new THREE.Vector3().crossVectors(up,tan).normalize(); // points inland (north-ish)
- if(n.z>0)n.multiplyScalar(-1);
- for(let j=0;j<=NV;j++){
-  const d=j/NV*DEPTH; const p=c.clone().addScaledVector(n,d);
-  const ridge=1-Math.abs(fbm(p.x*.35+3,p.z*.35)*2-1);
-  let h=(1-Math.exp(-d*1.9))*(0.55+0.75*fbm(p.x*.5,p.z*.5))*1.15+ridge*.35*(1-Math.exp(-d*1.2));
-  if(j===0)h=0;
-  const k=i*(NV+1)+j;pos[k*3]=p.x;pos[k*3+1]=h;pos[k*3+2]=p.z;hh[k]=h;
- }}
-const idx=[];for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b=a+NV+1;idx.push(a,b,a+1,b,b+1,a+1);}
-const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.BufferAttribute(pos,3));lg.setIndex(idx);lg.computeVertexNormals();
-const landMat=new THREE.ShaderMaterial({
- uniforms:{uTime:{value:0},fogColor:{value:new THREE.Color(0x0A1826)},fogDensity:{value:.055}},
- vertexShader:`varying float vH;varying vec3 vN;varying float vFog;varying vec3 vW;
- void main(){vH=position.y;vN=normal;vW=position;vec4 mv=modelViewMatrix*vec4(position,1.);vFog=-mv.z;gl_Position=projectionMatrix*mv;}`,
- fragmentShader:`uniform float uTime;uniform vec3 fogColor;uniform float fogDensity;varying float vH;varying vec3 vN;varying float vFog;varying vec3 vW;
- void main(){
-  float light=clamp(dot(normalize(vN),normalize(vec3(-.4,.8,.45))),0.,1.);
-  vec3 base=mix(vec3(.07,.11,.15),vec3(.16,.2,.24),light);
-  float lines=vH*14.;float f=fract(lines);float w=fwidth(lines);
-  float c=1.-smoothstep(0.,w*1.4,min(f,1.-f));
-  float major=1.-smoothstep(0.,w*1.6,min(fract(lines/5.),1.-fract(lines/5.))*5.);
-  vec3 col=base+vec3(.55,.66,.74)*c*.16+vec3(1.,.9,.71)*major*.18;
-  col+=vec3(1.,.85,.6)*smoothstep(.05,0.,vH)*.08;
-  float fog=1.-exp(-fogDensity*fogDensity*vFog*vFog);
-  gl_FragColor=vec4(mix(col,fogColor,fog),1.);}`,
- extensions:{derivatives:true}
-});
-scene.add(new THREE.Mesh(lg,landMat));
+/* Ligurian ridges: mountains straight out of the sea */
+const cz=x=>-900+300*Math.pow(Math.min(1,Math.abs(x-40)/1500),2);
+const n1=x=>Math.sin(x*.004)*.5+Math.sin(x*.011+1.3)*.28+Math.sin(x*.027+.4)*.14+Math.sin(x*.061+2.1)*.06;
+function ridge(dz,amp,base,col,seed){const N=520,P=[],I=[];
+ for(let i=0;i<=N;i++){const x=-2600+5200*i/N,z=cz(x)+dz;let h=base+amp*(.62+.5*n1(x*1.0+seed));h*=1-.35*Math.exp(-Math.pow((x-40)/260,2));P.push(x,-3,z,x,Math.max(6,h),z)}
+ for(let i=0;i<N;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setIndex(I);
+ return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}))}
+const far=ridge(-260,150,40,0x4a4552,300),mid=ridge(-110,110,30,0x262833,1200),near=ridge(0,70,14,0x0f1419,2500);
+scene.add(far,mid,near);
 
-/* sea */
-const seaMat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},transparent:false,
- vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:`uniform float uTime;varying vec3 vW;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- void main(){vec2 p=vW.xz*vec2(1.,3.);float s=h(floor(p*18.+vec2(uTime*.6,0.)));
-  float glint=step(.985,s)*(.5+.5*sin(uTime*3.+s*40.));
-  vec3 col=mix(vec3(.035,.085,.13),vec3(.02,.05,.085),smoothstep(-2.,10.,vW.z));
-  col+=vec3(1.,.9,.7)*glint*.18*smoothstep(12.,0.,abs(vW.z));
-  gl_FragColor=vec4(col,1.);}`});
-const sea=new THREE.Mesh(new THREE.PlaneGeometry(80,60),seaMat);sea.rotation.x=-Math.PI/2;sea.position.y=-.02;sea.position.z=10;scene.add(sea);
-
-/* coast lights */
-const NL=mobile?2600:5200;const lp=new Float32Array(NL*3),ls=new Float32Array(NL),lw=new Float32Array(NL);
-const towns=SEDI.map(s=>proj(s.lon,s.lat));
-for(let i=0;i<NL;i++){
- let t=Math.random();
- if(Math.random()<.55){const tw=towns[Math.floor(Math.random()*towns.length)];const tt=findT(tw);t=Math.min(1,Math.max(0,tt+(Math.random()-.5)*.05));}
- const c=curve.getPointAt(t),tan=curve.getTangentAt(t);const n=new THREE.Vector3().crossVectors(up,tan).normalize();if(n.z>0)n.multiplyScalar(-1);
- const d=Math.pow(Math.random(),2.6)*1.6;const p=c.clone().addScaledVector(n,d+.03);
- const k=Math.round(t*NU)*(NV+1)+Math.min(NV,Math.round(d/DEPTH*NV));
- lp[i*3]=p.x;lp[i*3+1]=(hh[k]||0)+.02;lp[i*3+2]=p.z;ls[i]=Math.random();lw[i]=Math.random()<.12?1:0;
-}
-function findT(v){let best=0,bd=1e9;for(let i=0;i<=400;i++){const p=curve.getPointAt(i/400);const d=p.distanceToSquared(v);if(d<bd){bd=d;best=i/400;}}return best;}
-const lgeo=new THREE.BufferGeometry();lgeo.setAttribute("position",new THREE.BufferAttribute(lp,3));lgeo.setAttribute("aS",new THREE.BufferAttribute(ls,1));lgeo.setAttribute("aW",new THREE.BufferAttribute(lw,1));
-const lmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0},uPx:{value:renderer.getPixelRatio()}},
- vertexShader:`attribute float aS;attribute float aW;uniform float uTime;uniform float uPx;varying float vA;varying float vW;
- void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;float tw=.65+.35*sin(uTime*(1.+aS*2.)+aS*30.);
- vA=tw;vW=aW;gl_PointSize=(1.6+aS*2.4)*uPx*(14./-mv.z);}`,
- fragmentShader:`varying float vA;varying float vW;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);
- vec3 c=mix(vec3(1.,.82,.55),vec3(.85,.93,1.),vW);gl_FragColor=vec4(c*a*vA,a*vA);}`});
-scene.add(new THREE.Points(lgeo,lmat));
-
-/* Aurelia: flowing headlights */
-const roadPts=[];for(let i=0;i<=300;i++){const t=i/300,c=curve.getPointAt(t),tan=curve.getTangentAt(t);const n=new THREE.Vector3().crossVectors(up,tan).normalize();if(n.z>0)n.multiplyScalar(-1);roadPts.push(c.clone().addScaledVector(n,.07).add(new THREE.Vector3(0,.03,0)));}
-const rcurve=new THREE.CatmullRomCurve3(roadPts);
-const rmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0}},
- vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform float uTime;varying vec2 vUv;void main(){float x=vUv.x*240.;
-  float a=smoothstep(.35,0.,abs(fract(x-uTime*.9)-.5))*.9;float b=smoothstep(.3,0.,abs(fract(x*1.37+uTime*.7)-.5))*.6;
-  vec3 c=vec3(1.,.93,.78)*a+vec3(.85,.4,.2)*b;gl_FragColor=vec4(c,max(a,b)*.85+.08);}`});
-scene.add(new THREE.Mesh(new THREE.TubeGeometry(rcurve,600,.03,5,false),rmat));
-
-/* traffic on the Aurelia: instanced cars with head/tail lights */
-const NC=mobile?70:140;
-const carGeo=new THREE.BoxGeometry(.15,.05,.068);carGeo.translate(0,.025,0);
-const cabGeo=new THREE.BoxGeometry(.08,.036,.06);cabGeo.translate(-.012,.068,0);
-const carMat=new THREE.MeshBasicMaterial({vertexColors:false});
-const cabMat=new THREE.MeshBasicMaterial({color:0x0b1520});
-const cars=new THREE.InstancedMesh(carGeo,carMat,NC),cabs=new THREE.InstancedMesh(cabGeo,cabMat,NC);
-const paint=[0xd9dde0,0x8c97a0,0x2a3440,0x7a2a26,0xc9b79c,0x3d5a73,0xe8e8e4];
-const carS=[];
-for(let i=0;i<NC;i++){const dir=Math.random()<.5?1:-1;carS.push({t:Math.random(),dir,sp:(.004+Math.random()*.004)*(mobile?1:1),lane:dir*.05});cars.setColorAt(i,new THREE.Color(paint[i%paint.length]).multiplyScalar(.8));}
-scene.add(cars,cabs);
-const lightPos=new Float32Array(NC*2*3),lightCol=new Float32Array(NC*2*3);
-const lgeo2=new THREE.BufferGeometry();lgeo2.setAttribute("position",new THREE.BufferAttribute(lightPos,3));lgeo2.setAttribute("color",new THREE.BufferAttribute(lightCol,3));
-for(let i=0;i<NC;i++){lightCol.set([1,.93,.78],i*6);lightCol.set([1,.18,.12],i*6+3);}
-const lmat2=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,uniforms:{uPx:{value:renderer.getPixelRatio()}},
- vertexShader:`uniform float uPx;varying vec3 vC;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uPx*(70./-mv.z);}`,
- fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vC*a*a*1.4,a);}`});
-scene.add(new THREE.Points(lgeo2,lmat2));
-const cM=new THREE.Matrix4(),cQ=new THREE.Quaternion(),cP=new THREE.Vector3(),cT=new THREE.Vector3(),cN=new THREE.Vector3(),cS=new THREE.Vector3(1,1,1),X=new THREE.Vector3(1,0,0);
-function traffic(dt){
- for(let i=0;i<NC;i++){const s=carS[i];s.t=(s.t+s.dir*s.sp*dt+1)%1;
-  rcurve.getPointAt(s.t,cP);rcurve.getTangentAt(s.t,cT);if(s.dir<0)cT.negate();
-  cN.crossVectors(up,cT).normalize();cP.addScaledVector(cN,-s.lane*s.dir);
-  cQ.setFromUnitVectors(X,cT);cM.compose(cP,cQ,cS);cars.setMatrixAt(i,cM);cabs.setMatrixAt(i,cM);
-  const f=cP.clone().addScaledVector(cT,.08);f.y+=.03;const b=cP.clone().addScaledVector(cT,-.08);b.y+=.03;
-  lightPos.set([f.x,f.y,f.z],i*6);lightPos.set([b.x,b.y,b.z],i*6+3);}
- cars.instanceMatrix.needsUpdate=true;cabs.instanceMatrix.needsUpdate=true;lgeo2.attributes.position.needsUpdate=true;
-}
-traffic(0);cars.instanceColor.needsUpdate=true;
+/* soft dot texture */
+function dot(){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.25,"rgba(255,240,215,.8)");g.addColorStop(1,"rgba(255,220,170,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+const DT=dot();
+/* town lights clustered at each sede + sparse coast lights */
+const SEDI=[["taggia",-1080],["savona",-430],["genova",40],["chiavari",560]];
+let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;
+const lp=[],lc=[];
+function town(x0,w,n,hm){for(let i=0;i<n;i++){const x=x0+(r()-.5)*w*(.4+r()),z=cz(x)+4+r()*6,y=1+Math.pow(r(),1.8)*hm;lp.push(x,y,z);const k=.75+r()*.25;lc.push(1,.78*k,.48*k)}}
+SEDI.forEach(([id,x])=>town(x,id==="genova"?300:150,id==="genova"?900:300,id==="genova"?60:34));
+for(let i=0;i<500;i++){town(-2400+r()*4800,20,1,18)}
+const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(lp,3));lg.setAttribute("color",new THREE.Float32BufferAttribute(lc,3));
+const lm=new THREE.PointsMaterial({size:3.2,map:DT,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0});
+scene.add(new THREE.Points(lg,lm));
 
 /* beacons */
-const beacons=[];
-const bmatBase={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
- vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform float uI;uniform float uTime;varying vec2 vUv;void main(){float a=pow(1.-vUv.y,1.6)*(.55+.45*uI);a*=.75+.25*sin(uTime*2.+vUv.y*8.);
- gl_FragColor=vec4(vec3(1.,.9,.71)*a,a);}`};
-SEDI.forEach((s,i)=>{
- const p=proj(s.lon,s.lat);const t=findT(p);const c=curve.getPointAt(t);
- const tan=curve.getTangentAt(t);const n=new THREE.Vector3().crossVectors(up,tan).normalize();if(n.z>0)n.multiplyScalar(-1);
- const base=c.clone().addScaledVector(n,.12);
- const k=Math.round(t*NU)*(NV+1)+Math.round(.12/DEPTH*NV);base.y=hh[k]||0;
- const m=new THREE.ShaderMaterial({...bmatBase,uniforms:{uI:{value:0},uTime:{value:0}}});
- const beam=new THREE.Mesh(new THREE.CylinderGeometry(.035,.06,2.2,24,1,true),m);beam.position.copy(base).add(new THREE.Vector3(0,1.1,0));scene.add(beam);
- const ring=new THREE.Mesh(new THREE.RingGeometry(.08,.11,48),new THREE.MeshBasicMaterial({color:0xFFE6B5,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));
- ring.rotation.x=-Math.PI/2;ring.position.copy(base).add(new THREE.Vector3(0,.02,0));scene.add(ring);
- beacons.push({s,base,m,ring,t});
-});
-window.__beacons=beacons;
+const beacons=SEDI.map(([id,x])=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:DT,color:0xffc070,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));sp.position.set(x,24,cz(x)+8);sp.scale.setScalar(40);scene.add(sp);
+ const el=document.createElement("div");el.className="lab";el.innerHTML=`<b>${({taggia:"Arma di Taggia",savona:"Savona",genova:"Genova",chiavari:"Chiavari"})[id]}</b><i></i>`;labs.appendChild(el);return{sp,el,x,pos:new THREE.Vector3(x,60,cz(x)+8)}});
 
-/* labels */
-const labWrap=document.getElementById("labels");
-beacons.forEach(b=>{const el=document.createElement("div");el.className="lab";el.innerHTML=`<b>${b.s.name}</b>${b.s.v.length} marchi`;labWrap.appendChild(el);b.el=el;});
+/* La Lanterna di Genova */
+const LX=-60,LZ=cz(LX)+20;
+const tower=new THREE.Mesh(new THREE.BoxGeometry(5,56,5),new THREE.MeshBasicMaterial({color:0x0b0f13}));tower.position.set(LX,28,LZ);scene.add(tower);
+const lamp=new THREE.Sprite(new THREE.SpriteMaterial({map:DT,color:0xfff2d0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));lamp.position.set(LX,58,LZ);lamp.scale.setScalar(26);scene.add(lamp);
+const bg=new THREE.ConeGeometry(46,760,48,1,true);bg.translate(0,-380,0);bg.rotateZ(Math.PI/2);
+const bm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{o:{value:0}},
+ vertexShader:`varying float vX;varying vec3 vN;varying vec3 vV;void main(){vX=-position.x/760.;vec4 w=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-w.xyz);gl_Position=projectionMatrix*w;}`,
+ fragmentShader:`uniform float o;varying float vX;varying vec3 vN;varying vec3 vV;void main(){float f=pow(abs(dot(vN,vV)),1.6);float a=(1.-smoothstep(0.,1.,vX))*f*o*.22;gl_FragColor=vec4(1.,.93,.78,a);
+#include <colorspace_fragment>
+}`});
+const beam=new THREE.Mesh(bg,bm);beam.position.set(LX,58,LZ);scene.add(beam);
+const beam2=beam.clone();beam2.rotation.y=Math.PI;scene.add(beam2);
 
-/* camera path */
-const center=curve.getPointAt(.5);
-const KEYS=[{p:new THREE.Vector3(center.x-1.5,6.8,center.z+8.4),l:new THREE.Vector3(center.x,0,center.z-.6)}];
-beacons.forEach((b,i)=>{const side=(i%2?1:-1)*.8;KEYS.push({p:b.base.clone().add(new THREE.Vector3(side-1.2,2.1,3.4)),l:b.base.clone().add(new THREE.Vector3(.8,.4,-.6))});});
-const camP=new THREE.Vector3().copy(KEYS[0].p),camL=new THREE.Vector3().copy(KEYS[0].l);
-
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<820?56:38;cam.updateProjectionMatrix();}
-addEventListener("resize",resize);resize();
-
-let target=0,smooth=0,mx=0,my=0;
-addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
-window.__setProgress=v=>{target=v;};
-const tmpP=new THREE.Vector3(),tmpL=new THREE.Vector3(),v=new THREE.Vector3();
-const clock=new THREE.Clock();
-function frame(){
- const t=clock.getElapsedTime();
- smooth+=(target-smooth)*(reduce?1:.06);
- const f=smooth*(KEYS.length-1);const i=Math.min(KEYS.length-2,Math.floor(f));let u=f-i;u=u*u*(3-2*u);
- tmpP.lerpVectors(KEYS[i].p,KEYS[i+1].p,u);tmpL.lerpVectors(KEYS[i].l,KEYS[i+1].l,u);
- if(!reduce){tmpP.x+=Math.sin(t*.12)*.25+mx*.6;tmpP.y+=-my*.35;}
- camP.lerp(tmpP,.2);camL.lerp(tmpL,.2);cam.position.copy(camP);cam.lookAt(camL);
- if(!reduce)traffic(Math.min(.05,t-(frame.lt||t)));frame.lt=t;
- const tt=reduce?0:t;landMat.uniforms.uTime.value=tt;seaMat.uniforms.uTime.value=tt;lmat.uniforms.uTime.value=tt;rmat.uniforms.uTime.value=tt;
- const active=Math.round(f)-1;
- beacons.forEach((b,k)=>{
-  const sel=window.__sel&&(b.s.v.includes(window.__sel)||b.s.a.includes(window.__sel));
-  const on=(k===active)||sel?1:0;b.m.uniforms.uI.value+=(on-b.m.uniforms.uI.value)*.08;b.m.uniforms.uTime.value=tt;
-  const sc=1+((tt*.6+k*.25)%1)*2.2;b.ring.scale.setScalar(sc);b.ring.material.opacity=(1-((tt*.6+k*.25)%1))*.7*(.4+.6*b.m.uniforms.uI.value);
-  v.copy(b.base).add(new THREE.Vector3(0,.25,0)).project(cam);
-  const vis=v.z<1&&v.x>-1.1&&v.x<1.1&&v.y>-1.1&&v.y<1.1;
-  b.el.style.left=((v.x*.5+.5)*canvas.clientWidth)+"px";b.el.style.top=((-v.y*.5+.5)*canvas.clientHeight)+"px";b.el.style.opacity=vis?(smooth<.08?.85:(.35+.65*b.m.uniforms.uI.value)):0;
- });
- renderer.render(scene,cam);
- if(!reduce||frame.n++<3)requestAnimationFrame(frame);
+/* camera rig */
+const look=new THREE.Vector3(),tgt={yaw:0,fov:40},cur={yaw:0,fov:40};let mx=0,my=0;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let W=0,H=0;
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;
+ if(mob()){cam.setViewOffset(W,H,0,-H*.08,W,H)}else{cam.setViewOffset(W*1.0,H,-W*.1,0,W,H)}cam.updateProjectionMatrix()}
+addEventListener("resize",size);size();new ResizeObserver(size).observe(cv);
+const t0=performance.now();let last=t0,vis=true;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+const v=new THREE.Vector3();
+function frame(){const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+ const intro=Math.min(1,t/5),e=1-Math.pow(1-intro,3);
+ setSun(7-4.6*e);R.toneMappingExposure=.32+.2*e;
+ lm.opacity=Math.min(1,Math.max(0,(t-1.2)/2.5));
+ water.material.uniforms.time.value+=dt*.55;
+ const sel=window.__sede??2,sx=SEDI[sel][1];
+ tgt.yaw=Math.atan2(sx,900)*(mob()?.95:.62);tgt.fov=mob()?52:36;
+ cur.yaw+=(tgt.yaw-cur.yaw)*Math.min(1,dt*2.2);cur.fov+=(tgt.fov-cur.fov)*Math.min(1,dt*2);
+ if(Math.abs(cam.fov-cur.fov)>.01){cam.fov=cur.fov;cam.updateProjectionMatrix()}
+ const yaw=cur.yaw+mx*.05;cam.position.set(Math.sin(yaw)*-60+mx*6,9+(1-e)*14-my*2,40);
+ look.set(cam.position.x+Math.sin(yaw)*1000,cam.position.y+70-my*20,cam.position.z-Math.cos(yaw)*1000);cam.lookAt(look);
+ beam.rotation.y=t*.55;beam2.rotation.y=t*.55+Math.PI;bm.uniforms.o.value=Math.min(1,Math.max(0,(t-2)/2));
+ lamp.material.opacity=.6+.4*Math.max(Math.cos(t*.55),Math.cos(t*.55+Math.PI));
+ beacons.forEach((b,i)=>{const on=i===sel;b.sp.material.opacity=(on?.95:.45)*lm.opacity;b.sp.scale.setScalar((on?58:34)*(1+.08*Math.sin(t*2+i)));
+  v.copy(b.pos).project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;const inv=v.z>1||x<-60||x>W+60;
+  b.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;b.el.style.opacity=inv?0:Math.min(1,lm.opacity*1.2);b.el.classList.toggle("on",on)});
+ R.render(scene,cam)}
+function loop(){if(vis)frame();requestAnimationFrame(loop)}
+loop();window.__g={frame};
 }
-frame.n=0;frame();
-window.__kick=()=>{if(reduce)requestAnimationFrame(frame);};
-}
-</script>
-
-<script>
-/* ---------- tour panels ---------- */
-const panels=document.getElementById("panels"),prog=document.getElementById("prog");
-const waIcon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>';
-SEDI.forEach((s,i)=>{
- const el=document.createElement("article");el.className="panel";el.setAttribute("aria-label",s.name);
- el.innerHTML=`<div class="where">${s.where}</div><h2 class="x">${s.name}</h2>
-  <div class="chips">${s.v.map(b=>`<span class="chip">${b}</span>`).join("")}${s.a.map(b=>`<span class="chip a">${b}, assistenza</span>`).join("")}</div>
-  <div class="row"><span>Indirizzo</span><span>${s.addr}</span></div>
-  <div class="row"><span>Telefono</span><span><a href="tel:+39${s.tel.replace(/\s/g,"")}">${s.tel}</a></span></div>
-  ${s.extra?`<div class="row"><span>Officina</span><span>${s.extra.replace("Officina su WhatsApp: ","WhatsApp ")}</span></div>`:""}
-  <div class="acts"><a class="btn solid" href="#scrivici" data-sede="${s.id}">${waIcon}Scrivi a ${s.name}</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Gruppo GE "+s.addr+" "+s.name)}">Indicazioni</a></div>`;
- panels.appendChild(el);
- const b=document.createElement("button");b.innerHTML=`<i></i>${s.name}`;b.addEventListener("click",()=>{const st=document.querySelector(".stage");const h=st.offsetHeight-innerHeight;scrollTo({top:st.offsetTop+h*((i+1)/SEDI.length),behavior:"smooth"});});
- prog.appendChild(b);
-});
-const stage=document.querySelector(".stage"),heroCopy=document.getElementById("heroCopy"),pEls=[...panels.children],bEls=[...prog.children];
-function onScroll(){
- const h=stage.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,(scrollY-stage.offsetTop)/h));
- window.__setProgress&&window.__setProgress(p);window.__kick&&window.__kick();
- const f=p*SEDI.length;const a=Math.round(f)-1;
- heroCopy.style.opacity=Math.max(0,1-p*7);heroCopy.style.transform=`translateY(${-p*120}px)`;
- pEls.forEach((e,i)=>e.classList.toggle("on",i===a&&f>.55));
- bEls.forEach((e,i)=>e.classList.toggle("on",i===a));prog.classList.toggle("on",f>.55&&p<.995);
-}
-addEventListener("scroll",onScroll,{passive:true});onScroll();
-requestAnimationFrame(()=>document.body.classList.add("ready"));
-
-/* ---------- matrix ---------- */
-const mx=document.getElementById("mx"),pick=document.getElementById("mxPick");
-mx.innerHTML=`<div class="mx-head" role="row"><div role="columnheader">Marchio</div>${SEDI.map(s=>`<div role="columnheader">${s.name.replace("Arma di ","")}</div>`).join("")}</div>`+
- BRANDS.map(b=>`<div class="mx-row" role="row" tabindex="0" data-b="${b}"><div role="cell">${b}</div>${SEDI.map(s=>`<div role="cell">${s.v.includes(b)?'<i class="dot" title="Vendita e assistenza"></i>':s.a.includes(b)?'<i class="dot a" title="Solo assistenza"></i>':''}</div>`).join("")}</div>`).join("");
-mx.querySelectorAll(".mx-row").forEach(r=>{const go=()=>{mx.querySelectorAll(".mx-row").forEach(x=>x.classList.remove("sel"));r.classList.add("sel");const b=r.dataset.b;window.__sel=b;
- const v=SEDI.filter(s=>s.v.includes(b)).map(s=>s.name),a=SEDI.filter(s=>s.a.includes(b)).map(s=>s.name);
- pick.innerHTML=`<b>${b}</b>: ${v.length?"vendita e assistenza a "+v.join(", "):""}${v.length&&a.length?"; ":""}${a.length?"assistenza a "+a.join(", "):""}.`;
- fBrand.value=b;upd();};r.addEventListener("click",go);r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
-
-/* ---------- stock ---------- */
-const bars=document.getElementById("bars"),tot=STOCK.reduce((a,b)=>a+b[1],0),max=Math.max(...STOCK.map(s=>s[1]));
-bars.innerHTML=STOCK.map(([n,c])=>`<div class="bar"><span>${n}</span><i style="--w:${c/max}"></i><b>${c}</b></div>`).join("");
-
-/* ---------- composer ---------- */
-const fBrand=document.getElementById("fBrand"),fSede=document.getElementById("fSede"),bubble=document.getElementById("bubble"),route=document.getElementById("route"),send=document.getElementById("send");
-let mot="nuova";
-fBrand.innerHTML=BRANDS.map(b=>`<option>${b}</option>`).join("");
-function fillSedi(){const b=fBrand.value;const cur=fSede.value;const list=SEDI.filter(s=>s.v.includes(b)||s.a.includes(b));fSede.innerHTML=list.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");if(list.some(s=>s.id===cur))fSede.value=cur;}
-function upd(){fillSedi();const b=fBrand.value,s=SEDI.find(x=>x.id===fSede.value)||SEDI[2];
- const txt={nuova:`Salve,vorrei un preventivo per una ${b} nuova presso la sede di ${s.name}.`,usato:`Salve,cerco un'auto usata e vorrei sapere cosa avete disponibile presso la sede di ${s.name}.`,officina:`Salve,vorrei prenotare un intervento in officina per la mia ${b}, sede di ${s.name}.`,test:`Salve,vorrei prenotare un test drive di una ${b} presso la sede di ${s.name}.`}[mot];
- let num="393316154116",lab="vendita Gruppo GE";
- if(mot==="officina"&&s.id==="genova"){if(GT.includes(b)){num="393371026017";lab="officina GT Motor, Genova";}else{num="393316190067";lab="officina Gecar, Genova";}}
- bubble.textContent=txt;route.innerHTML=`Il messaggio arriva a: <b>${lab}</b>`;send.href=`https://wa.me/${num}?text=${encodeURIComponent(txt)}`;}
-document.getElementById("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b));mot=b.dataset.v;upd();});
-fBrand.addEventListener("change",upd);fSede.addEventListener("change",upd);
-/* custom dropdowns over the native selects */
-function dropdown(sel,meta){
- sel.classList.add("sr");sel.tabIndex=-1;
- const wrap=document.createElement("div");wrap.className="dd";
- wrap.innerHTML=`<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span></span><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="#FFE6B5" fill="none" stroke-width="1.6"/></svg></button><ul class="dd-list" role="listbox" tabindex="-1"></ul>`;
- sel.after(wrap);const btn=wrap.querySelector("button"),lab=btn.querySelector("span"),list=wrap.querySelector("ul");
- document.querySelector(`label[for=${sel.id}]`)?.addEventListener("click",e=>{e.preventDefault();btn.focus();});
- let act=0;
- function render(){const opts=[...sel.options];list.innerHTML=opts.map((o,i)=>`<li role="option" data-i="${i}" aria-selected="${o.selected}">${o.text}${meta?`<small>${meta(o.value)}</small>`:""}</li>`).join("");lab.textContent=sel.options[sel.selectedIndex]?.text||"";}
- function open(v){wrap.classList.toggle("open",v);btn.setAttribute("aria-expanded",v);if(v){act=sel.selectedIndex;mark();list.children[act]?.scrollIntoView({block:"nearest"});}}
- function mark(){[...list.children].forEach((li,i)=>li.classList.toggle("act",i===act));}
- function pick(i){sel.selectedIndex=i;sel.dispatchEvent(new Event("change"));render();open(false);btn.focus();}
- btn.addEventListener("click",()=>open(!wrap.classList.contains("open")));
- list.addEventListener("click",e=>{const li=e.target.closest("li");if(li)pick(+li.dataset.i);});
- btn.addEventListener("keydown",e=>{const n=sel.options.length,o=wrap.classList.contains("open");
-  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!o){open(true);return;}act=(act+(e.key==="ArrowDown"?1:-1)+n)%n;mark();list.children[act].scrollIntoView({block:"nearest"});}
-  else if((e.key==="Enter"||e.key===" ")&&o){e.preventDefault();pick(act);}else if(e.key==="Escape")open(false);});
- document.addEventListener("click",e=>{if(!wrap.contains(e.target))open(false);});
- new MutationObserver(render).observe(sel,{childList:true});
- return render;
-}
-const rB=dropdown(fBrand,b=>{const n=SEDI.filter(s=>s.v.includes(b)||s.a.includes(b)).length;return n+(n>1?" sedi":" sede");});
-const rS=dropdown(fSede,id=>SEDI.find(s=>s.id===id)?.tel||"");
-const _upd=upd;upd=function(){_upd();rB();rS();};
-upd();
-document.addEventListener("click",e=>{const a=e.target.closest("[data-sede]");if(!a)return;const s=SEDI.find(x=>x.id===a.dataset.sede);fBrand.value=s.v[0];fillSedi();fSede.value=s.id;upd();});
-
-/* ---------- reveals ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);
- if(e.target.id==="tot"){let n=0;const step=()=>{n=Math.min(tot,n+2);e.target.textContent=n;if(n<tot)requestAnimationFrame(step);};step();bars.classList.add("in");}}}),{threshold:.2});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
