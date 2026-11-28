@@ -578,7 +578,7 @@ function ridge(dz,amp,base,col,seed){const N=520,P=[],I=[];
  for(let i=0;i<N;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setIndex(I);
  return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}))}
-const far=ridge(-260,230,50,0x6a5877,300),mid=ridge(-110,160,34,0x2f2b45,1200),near=ridge(0,96,16,0x11131c,2500);
+const far=ridge(-260,230,50,0x55476e,300),mid=ridge(-110,160,34,0x241f38,1200),near=ridge(0,96,16,0x0b0c13,2500);
 scene.add(far,mid,near);
 
 /* soft dot texture */
@@ -592,7 +592,7 @@ function town(x0,w,n,hm){for(let i=0;i<n;i++){const x=x0+(r()-.5)*w*(.4+r()),z=c
 SEDI.forEach(([id,x])=>town(x,id==="genova"?300:150,id==="genova"?900:300,id==="genova"?60:34));
 for(let i=0;i<500;i++){town(-2400+r()*4800,20,1,18)}
 const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(lp,3));lg.setAttribute("color",new THREE.Float32BufferAttribute(lc,3));
-const lm=new THREE.PointsMaterial({size:4.4,map:DT,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0});
+const lm=new THREE.PointsMaterial({size:12,map:DT,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0});
 scene.add(new THREE.Points(lg,lm));
 
 /* beacons */
