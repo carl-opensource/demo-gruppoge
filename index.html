@@ -439,24 +439,24 @@ const rmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:
  fragmentShader:`uniform float uTime;varying vec2 vUv;void main(){float x=vUv.x*240.;
   float a=smoothstep(.35,0.,abs(fract(x-uTime*.9)-.5))*.9;float b=smoothstep(.3,0.,abs(fract(x*1.37+uTime*.7)-.5))*.6;
   vec3 c=vec3(1.,.93,.78)*a+vec3(.85,.4,.2)*b;gl_FragColor=vec4(c,max(a,b)*.85+.08);}`});
-scene.add(new THREE.Mesh(new THREE.TubeGeometry(rcurve,600,.012,5,false),rmat));
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(rcurve,600,.03,5,false),rmat));
 
 /* traffic on the Aurelia: instanced cars with head/tail lights */
 const NC=mobile?70:140;
-const carGeo=new THREE.BoxGeometry(.075,.026,.034);carGeo.translate(0,.013,0);
-const cabGeo=new THREE.BoxGeometry(.04,.018,.03);cabGeo.translate(-.006,.035,0);
+const carGeo=new THREE.BoxGeometry(.15,.05,.068);carGeo.translate(0,.025,0);
+const cabGeo=new THREE.BoxGeometry(.08,.036,.06);cabGeo.translate(-.012,.068,0);
 const carMat=new THREE.MeshBasicMaterial({vertexColors:false});
 const cabMat=new THREE.MeshBasicMaterial({color:0x0b1520});
 const cars=new THREE.InstancedMesh(carGeo,carMat,NC),cabs=new THREE.InstancedMesh(cabGeo,cabMat,NC);
 const paint=[0xd9dde0,0x8c97a0,0x2a3440,0x7a2a26,0xc9b79c,0x3d5a73,0xe8e8e4];
 const carS=[];
-for(let i=0;i<NC;i++){const dir=Math.random()<.5?1:-1;carS.push({t:Math.random(),dir,sp:(.004+Math.random()*.004)*(mobile?1:1),lane:dir*.022});cars.setColorAt(i,new THREE.Color(paint[i%paint.length]).multiplyScalar(.55));}
+for(let i=0;i<NC;i++){const dir=Math.random()<.5?1:-1;carS.push({t:Math.random(),dir,sp:(.004+Math.random()*.004)*(mobile?1:1),lane:dir*.05});cars.setColorAt(i,new THREE.Color(paint[i%paint.length]).multiplyScalar(.8));}
 scene.add(cars,cabs);
 const lightPos=new Float32Array(NC*2*3),lightCol=new Float32Array(NC*2*3);
 const lgeo2=new THREE.BufferGeometry();lgeo2.setAttribute("position",new THREE.BufferAttribute(lightPos,3));lgeo2.setAttribute("color",new THREE.BufferAttribute(lightCol,3));
 for(let i=0;i<NC;i++){lightCol.set([1,.93,.78],i*6);lightCol.set([1,.18,.12],i*6+3);}
 const lmat2=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,uniforms:{uPx:{value:renderer.getPixelRatio()}},
- vertexShader:`uniform float uPx;varying vec3 vC;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uPx*(26./-mv.z);}`,
+ vertexShader:`uniform float uPx;varying vec3 vC;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uPx*(70./-mv.z);}`,
  fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vC*a*a*1.4,a);}`});
 scene.add(new THREE.Points(lgeo2,lmat2));
 const cM=new THREE.Matrix4(),cQ=new THREE.Quaternion(),cP=new THREE.Vector3(),cT=new THREE.Vector3(),cN=new THREE.Vector3(),cS=new THREE.Vector3(1,1,1),X=new THREE.Vector3(1,0,0);
@@ -465,7 +465,7 @@ function traffic(dt){
   rcurve.getPointAt(s.t,cP);rcurve.getTangentAt(s.t,cT);if(s.dir<0)cT.negate();
   cN.crossVectors(up,cT).normalize();cP.addScaledVector(cN,-s.lane*s.dir);
   cQ.setFromUnitVectors(X,cT);cM.compose(cP,cQ,cS);cars.setMatrixAt(i,cM);cabs.setMatrixAt(i,cM);
-  const f=cP.clone().addScaledVector(cT,.042);f.y+=.016;const b=cP.clone().addScaledVector(cT,-.042);b.y+=.016;
+  const f=cP.clone().addScaledVector(cT,.08);f.y+=.03;const b=cP.clone().addScaledVector(cT,-.08);b.y+=.03;
   lightPos.set([f.x,f.y,f.z],i*6);lightPos.set([b.x,b.y,b.z],i*6+3);}
  cars.instanceMatrix.needsUpdate=true;cabs.instanceMatrix.needsUpdate=true;lgeo2.attributes.position.needsUpdate=true;
 }
